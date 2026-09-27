@@ -1,20 +1,257 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Project and questionnaire info is public
-    match /projects/{project=**} {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function adminEmail() {
+      return signedIn() && request.auth.token.email in [
+        "admin@hawkfranklin.in",
+        "vatsal@hawkfranklin.in",
+        "admin@hawkfranklin.org"
+      ];
+    }
+
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid));
+    }
+
+    function hasUserDoc(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid));
+    }
+
+    function isAdmin() {
+      return adminEmail()
+        || (signedIn()
+          && hasUserDoc(request.auth.uid)
+          && (userDoc(request.auth.uid).data.role == "admin" || userDoc(request.auth.uid).data.isAdmin == true));
+    }
+
+    function owner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function isApprovedClinician() {
+      return signedIn()
+        && hasUserDoc(request.auth.uid)
+        && userDoc(request.auth.uid).data.isVerified == true
+        && userDoc(request.auth.uid).data.verificationStatus == "approved";
+    }
+
+    function validUserRoleForOwner() {
+      return request.resource.data.role == "clinician"
+        || (adminEmail() && request.resource.data.role == "admin");
+    }
+
+    function validUserCreate(userId) {
+      return owner(userId)
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "email",
+          "fullName",
+          "age",
+          "phone",
+          "qualification",
+          "isDoctor",
+          "affiliation",
+          "certificateUrl",
+          "role",
+          "verificationStatus",
+          "isVerified",
+          "activeApplicationId",
+          "rejectionReason",
+          "approvedAt",
+          "approvedBy",
+          "rejectedAt",
+          "rejectedBy",
+          "createdAt",
+          "updatedAt",
+          "caseCount"
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.email == request.auth.token.email
+        && validUserRoleForOwner()
+        && request.resource.data.verificationStatus == "pending"
+        && request.resource.data.isVerified == false
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.fullName is string
+        && request.resource.data.qualification is string
+        && request.resource.data.activeApplicationId is string;
+    }
+
+    function safeUserProfileUpdate() {
+      return request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.role == resource.data.role
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          "isVerified",
+          "isAdmin",
+          "verifiedAt",
+          "verifiedBy",
+          "verificationStatus",
+          "activeApplicationId",
+          "rejectionReason",
+          "approvedAt",
+          "approvedBy",
+          "rejectedAt",
+          "rejectedBy",
+          "caseCount"
+        ]);
+    }
+
+    function validOwnerResubmissionUpdate() {
+      return owner(resource.data.uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.verificationStatus == "pending"
+        && request.resource.data.isVerified == false
+        && request.resource.data.activeApplicationId is string
+        && request.resource.data.rejectionReason == null
+        && request.resource.data.updatedAt == request.time
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          "role",
+          "isAdmin",
+          "approvedAt",
+          "approvedBy",
+          "rejectedAt",
+          "rejectedBy",
+          "caseCount"
+        ]);
+    }
+
+    function validApplicationCreate() {
+      return signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.status == "pending"
+        && request.resource.data.attemptNumber is number
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.rejectionReason == null
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.reviewedBy == null
+        && request.resource.data.fullName is string
+        && request.resource.data.qualification is string;
+    }
+
+    function validApplicationDocumentCreate(applicationId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/clinicianApplications/$(applicationId))
+        && get(/databases/$(database)/documents/clinicianApplications/$(applicationId)).data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.applicationId == applicationId
+        && request.resource.data.uploadedAt == request.time
+        && request.resource.data.storagePath is string
+        && request.resource.data.fileName is string
+        && request.resource.data.size is number;
+    }
+
+    function validResponseCreate(responseId) {
+      return signedIn()
+        && isApprovedClinician()
+        && !exists(/databases/$(database)/documents/responses/$(responseId))
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "clinicianEmail",
+          "clinicianName",
+          "verificationSnapshot",
+          "projectId",
+          "questionId",
+          "questionTitle",
+          "answer",
+          "caseOrderIndex",
+          "caseOrderTotal",
+          "clientVersion",
+          "submittedAt",
+          "createdAt"
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.clinicianEmail == request.auth.token.email
+        && request.resource.data.projectId is string
+        && request.resource.data.questionId is string
+        && responseId == request.auth.uid + "_" + request.resource.data.projectId + "_" + request.resource.data.questionId
+        && request.resource.data.answer is map
+        && request.resource.data.submittedAt == request.time
+        && request.resource.data.createdAt == request.time;
+    }
+
+    function validResponseRevisionCreate() {
+      let responsePath = /databases/$(database)/documents/responses/$(request.resource.data.responseId);
+      return signedIn()
+        && isApprovedClinician()
+        && request.resource.data.keys().hasOnly([
+          "responseId",
+          "uid",
+          "projectId",
+          "questionId",
+          "answer",
+          "submittedAt"
+        ])
+        && request.resource.data.responseId is string
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.projectId is string
+        && request.resource.data.questionId is string
+        && request.resource.data.answer is map
+        && request.resource.data.submittedAt == request.time
+        && exists(responsePath)
+        && get(responsePath).data.uid == request.auth.uid
+        && get(responsePath).data.projectId == request.resource.data.projectId
+        && get(responsePath).data.questionId == request.resource.data.questionId;
+    }
+
+    match /projects/{projectId} {
       allow read: if true;
+
+      match /questionnaire/{questionId} {
+        allow read: if true;
+      }
     }
-    
-    // User profile: User can read/write their own
+
+    match /studyGroundTruth/{document=**} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if owner(userId) || isAdmin();
+      allow create: if validUserCreate(userId);
+      allow update: if isAdmin() || (owner(userId) && (safeUserProfileUpdate() || validOwnerResubmissionUpdate()));
+      allow delete: if false;
     }
-    
-    // User response collection: User can create and read their own
-    match /responses/{response} {
-      allow create: if request.auth != null;
-      allow read: if request.auth != null && request.auth.uid == resource.data.uid;
+
+    match /clinicianApplications/{applicationId} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if validApplicationCreate();
+      allow update: if isAdmin();
+      allow delete: if false;
+
+      match /documents/{documentId} {
+        allow read: if signedIn()
+          && (get(/databases/$(database)/documents/clinicianApplications/$(applicationId)).data.uid == request.auth.uid || isAdmin());
+        allow create: if validApplicationDocumentCreate(applicationId);
+        allow update, delete: if false;
+      }
+    }
+
+    match /responses/{responseId} {
+      allow create: if validResponseCreate(responseId);
+      allow read: if signedIn() && (request.auth.uid == resource.data.uid || isAdmin());
+      allow update, delete: if false;
+    }
+
+    match /responseRevisions/{revisionId} {
+      allow create: if validResponseRevisionCreate();
+      allow read: if signedIn() && (request.auth.uid == resource.data.uid || isAdmin());
+      allow update, delete: if false;
+    }
+
+    match /adminAuditLogs/{logId} {
+      allow create, read: if isAdmin();
+      allow update, delete: if false;
     }
 
     match /{document=**} {

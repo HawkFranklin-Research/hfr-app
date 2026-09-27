@@ -1,14 +1,41 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    match /verifications/{allPaths=**} {
-      // Allow clinicians to upload their own verification documents
-      allow write: if request.auth != null;
-      // Restrict read access to authenticated users (admin can see all)
-      allow read: if request.auth != null;
+    function signedIn() {
+      return request.auth != null;
     }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.email in [
+        "admin@hawkfranklin.in",
+        "vatsal@hawkfranklin.in",
+        "admin@hawkfranklin.org"
+      ];
+    }
+
+    function allowedCredentialUpload() {
+      return signedIn()
+        && request.resource.size < 15 * 1024 * 1024
+        && request.resource.contentType.matches("(image/.*|application/pdf)");
+    }
+
+    match /clinician-applications/{uid}/{applicationId}/{fileName} {
+      allow write: if allowedCredentialUpload() && request.auth.uid == uid;
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
+    match /verifications/{fileName} {
+      // Legacy path kept for existing records until migration is complete.
+      allow write: if allowedCredentialUpload()
+        && fileName.matches(request.auth.uid + "_.*");
+      allow read: if isAdmin() || (signedIn() && fileName.matches(request.auth.uid + "_.*"));
+    }
+
     match /cases/{allPaths=**} {
-      // Publicly readable clinical cases
+      allow read: if true;
+    }
+
+    match /cases-sd198/{allPaths=**} {
       allow read: if true;
     }
   }

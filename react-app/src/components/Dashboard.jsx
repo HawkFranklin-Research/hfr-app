@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Microscope, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { db } from '../config/firebase'
 import { collection, getDocs } from 'firebase/firestore'
 import pelliscopeLogo from '../assets/pelliscope.png'
@@ -17,13 +17,7 @@ export default function Dashboard({ onProjectSelect }) {
           ...doc.to_dict ? doc.to_dict() : doc.data()
         }))
         
-        if (projData.length === 0) {
-          setProjects([
-            { id: 'derma_ai', name: 'Dermatology AI', tone: 'tile-accent-gold', iconBg: 'var(--surface-cream-strong)' }
-          ])
-        } else {
-          setProjects(projData)
-        }
+        setProjects(projData)
       } catch (err) {
         console.error("Error fetching projects:", err)
       } finally {
@@ -46,13 +40,14 @@ export default function Dashboard({ onProjectSelect }) {
   return (
     <main className="view-container dashboard-view">
       <div style={styles.grid}>
+        {!projects.length && <p style={styles.empty}>No studies are available yet.</p>}
         {projects.map(proj => (
           <button
             type="button"
             key={proj.id} 
             className={`glass-panel ${proj.tone || 'tile-accent-gold'}`}
             style={styles.tile}
-            onClick={() => onProjectSelect(proj.name || proj.id)}
+            onClick={() => onProjectSelect(proj)}
           >
             <div style={styles.tileMain}>
               <div style={{ ...styles.iconWrapper, background: proj.iconBg || 'var(--surface-cream-strong)' }}>
@@ -65,7 +60,7 @@ export default function Dashboard({ onProjectSelect }) {
             </div>
 
             <p style={styles.projectCopy}>
-              Clinical Validation of 10 Dermatological Conditions
+              {proj.shortDescription || 'Clinical image evaluation'}
             </p>
 
             <div style={styles.tileFooter}>
@@ -80,6 +75,7 @@ export default function Dashboard({ onProjectSelect }) {
 }
 
 const styles = {
+  empty: { color: 'var(--text-muted)', textAlign: 'center', fontSize: '14px', padding: '36px 0' },
   grid: {
     display: 'grid',
     gridTemplateColumns: 'repeat(1, minmax(0, 1fr))',

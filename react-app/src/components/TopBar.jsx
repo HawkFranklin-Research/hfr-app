@@ -2,7 +2,7 @@ import React from 'react'
 import { Menu } from 'lucide-react'
 import hawkFranklinLogo from '../assets/hawkfranklin-logo.png'
 
-export default function TopBar({ onProfileClick, isAuthenticated }) {
+export default function TopBar({ onProfileClick, isAuthenticated, isAdmin }) {
   return (
     <header style={styles.header}>
       <div style={styles.brandBlock}>
@@ -13,7 +13,9 @@ export default function TopBar({ onProfileClick, isAuthenticated }) {
           <h1 style={styles.title}>HawkFranklin</h1>
         </div>
         <div style={styles.subRow}>
-          <p style={styles.subtitle}>RESEARCH</p>
+          <p style={styles.subtitle}>
+            RESEARCH {isAdmin && <span style={styles.adminBadge}>ADMIN</span>}
+          </p>
         </div>
       </div>
 
@@ -85,7 +87,24 @@ const styles = {
     textTransform: 'uppercase',
     letterSpacing: '8px',
     textAlign: 'center',
-    margin: 0
+    margin: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  adminBadge: {
+    fontSize: '9px',
+    fontWeight: 800,
+    color: '#FFF',
+    background: 'linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark))',
+    padding: '2px 8px',
+    borderRadius: '20px',
+    marginLeft: '10px',
+    letterSpacing: 'normal',
+    display: 'inline-flex',
+    alignItems: 'center',
+    boxShadow: '0 4px 8px rgba(197, 160, 40, 0.2)',
+    border: '1px solid rgba(255,255,255,0.2)'
   },
   profileBtn: {
     width: '52px',

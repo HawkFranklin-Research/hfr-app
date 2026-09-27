@@ -1,24 +1,30 @@
 import React, { useState, useEffect } from 'react'
-import { X, Globe, Award, BookOpen, ChevronRight, User, ExternalLink, Upload, CheckCircle2, BadgeCheck } from 'lucide-react'
-import { auth, db, storage } from '../config/firebase'
-import { 
-  signInWithPopup, 
-  GoogleAuthProvider, 
+import { X, Globe, Award, BookOpen, ChevronRight, User, ExternalLink, Upload, CheckCircle2, BadgeCheck, ShieldAlert } from 'lucide-react'
+import { auth, db } from '../config/firebase'
+import {
+  signInWithPopup,
+  GoogleAuthProvider,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  signOut 
+  signOut
 } from 'firebase/auth'
-import { doc, setDoc, getDoc, serverTimestamp } from 'firebase/firestore'
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage'
+import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore'
+import {
+  displayNameForProfile,
+  isAdminEmail,
+  normalizeVerificationStatus,
+  submitClinicianApplication,
+  VERIFICATION_STATUS
+} from '../lib/clinicianApplications'
 
-export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, onLogout, initialView = 'menu' }) {
-  const [view, setView] = useState('menu') 
+export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, onLogout, initialView = 'menu', onAdminClick }) {
+  const [view, setView] = useState('menu')
   const [tab, setTab] = useState('login')
   const [onboardingStep, setOnboardingStep] = useState(1)
-  
+
   // NEW: Registration Success State
   const [registrationSuccess, setRegistrationSuccess] = useState(false)
-  
+
   // Auth State
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -38,6 +44,12 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
   })
   const [file, setFile] = useState(null)
   const [userData, setUserData] = useState(null)
+  const [responseCount, setResponseCount] = useState(0)
+
+  const verificationStatus = normalizeVerificationStatus(userData)
+  const isRejected = verificationStatus === VERIFICATION_STATUS.REJECTED
+  const isApproved = verificationStatus === VERIFICATION_STATUS.APPROVED
+  const isAdmin = userData?.role === 'admin' || userData?.isAdmin || isAdminEmail(auth.currentUser?.email)
 
   useEffect(() => {
     if (isOpen) {
@@ -52,6 +64,22 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
     const docRef = doc(db, 'users', auth.currentUser.uid)
     const docSnap = await getDoc(docRef)
     if (docSnap.exists()) setUserData(docSnap.data())
+
+    try {
+      const responsesQuery = query(
+        collection(db, 'responses'),
+        where('uid', '==', auth.currentUser.uid)
+      )
+      const responsesSnap = await getDocs(responsesQuery)
+      const uniqueCases = new Set(responsesSnap.docs.map(docSnap => {
+        const data = docSnap.data()
+        return `${data.projectId || 'unknown'}:${data.questionId || docSnap.id}`
+      }))
+      setResponseCount(uniqueCases.size)
+    } catch (err) {
+      console.warn('Unable to load response count:', err)
+      setResponseCount(0)
+    }
   }
 
   const handleGoogleLogin = async () => {
@@ -59,10 +87,10 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
       setLoading(true)
       const provider = new GoogleAuthProvider()
       const result = await signInWithPopup(auth, provider)
-      
+
       const userRef = doc(db, 'users', result.user.uid)
       const userSnap = await getDoc(userRef)
-      
+
       if (!userSnap.exists()) {
         setProfile(prev => ({ ...prev, fullName: result.user.displayName || '' }))
         setView('auth')
@@ -101,38 +129,35 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
 
     setLoading(true)
     try {
-      let finalCertUrl = ''
-      
       let userUid = auth.currentUser?.uid
       if (!userUid) {
         const cred = await createUserWithEmailAndPassword(auth, email, password)
         userUid = cred.user.uid
       }
 
-      if (file) {
-        const storageRef = ref(storage, `verifications/${userUid}_${Date.now()}_${file.name}`)
-        const snapshot = await uploadBytes(storageRef, file)
-        finalCertUrl = await getDownloadURL(snapshot.ref)
-      } else {
-        throw new Error("Medical certificate upload is mandatory for verification.")
-      }
+      const application = await submitClinicianApplication({
+        user: auth.currentUser || { uid: userUid, email },
+        email,
+        profile,
+        file
+      })
 
-      const userPayload = {
+      setUserData({
         uid: userUid,
         email: auth.currentUser?.email || email,
         ...profile,
-        certificateUrl: finalCertUrl,
-        createdAt: serverTimestamp(),
+        role: isAdminEmail(auth.currentUser?.email || email) ? 'admin' : 'clinician',
+        verificationStatus: VERIFICATION_STATUS.PENDING,
         isVerified: false,
-        caseCount: 0
-      }
-      
-      await setDoc(doc(db, 'users', userUid), userPayload)
+        activeApplicationId: application.id,
+        rejectionReason: null,
+        caseCount: userData?.caseCount || 0
+      })
       onLogin()
-      
+
       // NEW: Show Success Screen instead of closing
       setRegistrationSuccess(true)
-      
+
     } catch (err) { setError(err.message) }
     finally { setLoading(false) }
   }
@@ -142,6 +167,31 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
     onLogout()
     setView('menu')
     setUserData(null)
+    setResponseCount(0)
+  }
+
+  const startReapplication = () => {
+    setProfile({
+      fullName: userData?.fullName || '',
+      age: userData?.age || '',
+      phone: userData?.phone || '',
+      qualification: userData?.qualification || '',
+      isDoctor: userData?.isDoctor || 'yes',
+      affiliation: userData?.affiliation || '',
+      certificateUrl: '',
+      isVerified: false
+    })
+    setFile(null)
+    setTab('register')
+    setOnboardingStep(2)
+    setRegistrationSuccess(false)
+    setView('auth')
+  }
+
+  const renderVerificationStatus = () => {
+    if (isApproved) return <div style={styles.statusTagVerified}>Verified Clinician</div>
+    if (isRejected) return <div style={styles.statusTagRejected}>Application Rejected</div>
+    return <div style={styles.statusTagPending}>Verification Pending</div>
   }
 
   const renderContent = () => {
@@ -154,11 +204,11 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
           </div>
           <h2 style={styles.successTitle}>Registration Submitted</h2>
           <p style={styles.successMessage}>
-            Thank you for joining HawkFranklin Research. Your profile and certificate have been securely uploaded. Our team will verify your credentials shortly.
+            Thank you for joining HawkFranklin Research. Your profile and credential document have been securely uploaded. Our team will verify your application shortly.
           </p>
-          <button 
-            className="btn-primary" 
-            onClick={onClose} 
+          <button
+            className="btn-primary"
+            onClick={onClose}
             style={{ width: '100%', padding: '16px', borderRadius: '16px', marginTop: '20px' }}
           >
             Continue to Dashboard
@@ -230,7 +280,7 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
           <button style={styles.backLink} onClick={() => setView('menu')}><ArrowLeft size={16} /> Back</button>
           <div style={styles.stepIndicator}>Step {onboardingStep} of 2</div>
           <h2 style={styles.sectionTitle}>{onboardingStep === 1 ? 'Create Account' : 'Clinician Profile'}</h2>
-          
+
           {error && <p style={styles.error}>{error}</p>}
 
           {onboardingStep === 1 ? (
@@ -245,7 +295,7 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
             <div style={{maxHeight: '60vh', overflowY: 'auto', paddingRight: '4px'}}>
               <label style={styles.fieldLabel}>Full Name*</label>
               <input style={styles.input} value={profile.fullName} onChange={e => setProfile({...profile, fullName: e.target.value})} placeholder="Dr. Jane Doe"/>
-              
+
               <div style={{display:'flex', gap:'10px'}}>
                 <div style={{flex:1}}>
                   <label style={styles.fieldLabel}>Age*</label>
@@ -274,7 +324,7 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
               <label style={styles.fieldLabel}>Upload Degree/Certificate*</label>
               <div style={styles.uploadBox} onClick={() => document.getElementById('cert-up').click()}>
                 {file ? <div style={{display:'flex', alignItems:'center', gap:8}}><CheckCircle2 color="#10B981" size={20}/> {file.name}</div> : <><Upload size={20}/> Click to upload PDF/Image</>}
-                <input id="cert-up" type="file" hidden onChange={e => setFile(e.target.files[0])}/>
+                <input id="cert-up" type="file" accept="image/*,application/pdf" hidden onChange={e => setFile(e.target.files[0])}/>
               </div>
 
               <p style={{fontSize:'11px', color:'var(--text-muted)', marginTop:'20px', lineHeight:1.4}}>
@@ -296,30 +346,79 @@ export default function AuthPanel({ isOpen, onClose, isAuthenticated, onLogin, o
           <div style={styles.profileCard}>
             <div style={styles.avatarLarge}>
               {auth.currentUser?.email?.[0].toUpperCase()}
-              {userData?.isVerified && <div style={styles.verifiedBadge}><BadgeCheck size={20} color="#FFF" fill="#10B981"/></div>}
+              {isApproved && <div style={styles.verifiedBadge}><BadgeCheck size={20} color="#FFF" fill="#10B981"/></div>}
             </div>
-            <h3 style={{fontSize:'20px', marginTop:'12px'}}>{userData?.fullName || auth.currentUser?.displayName || 'Clinician'}</h3>
+            <h3 style={{fontSize:'20px', marginTop:'12px'}}>{displayNameForProfile(userData, auth.currentUser?.displayName || 'Clinician')}</h3>
             <p style={{fontSize:'13px', color:'var(--text-muted)'}}>{auth.currentUser?.email}</p>
-            
-            {userData?.isVerified ? (
-               <div style={styles.statusTagVerified}>✓ Verified Clinician</div>
-            ) : (
-               <div style={styles.statusTagPending}>Verification Pending</div>
-            )}
+
+            {renderVerificationStatus()}
+            {isRejected && userData?.rejectionReason ? (
+              <div style={styles.rejectionBox}>
+                <strong>Reason:</strong> {userData.rejectionReason}
+              </div>
+            ) : null}
           </div>
 
           <div style={styles.statGrid}>
             <div style={styles.statItem}>
-              <span style={styles.statVal}>{userData?.caseCount || 0}</span>
+              <span style={styles.statVal}>{responseCount}</span>
               <span style={styles.statLabel}>Evaluations</span>
             </div>
             <div style={styles.statItem}>
-              <span style={styles.statVal}>{Math.min(100, userData?.caseCount || 0)}%</span>
+              <span style={styles.statVal}>{Math.min(100, responseCount)}%</span>
               <span style={styles.statLabel}>To Certificate</span>
             </div>
           </div>
 
           <div style={{marginTop:'auto', width:'100%'}}>
+            {isRejected && (
+              <button
+                style={{
+                  ...styles.menuItem,
+                  width: '100%',
+                  marginBottom: '10px',
+                  background: '#ECFDF5',
+                  border: '1px solid rgba(16, 185, 129, 0.18)',
+                  color: '#065F46',
+                  fontWeight: 700
+                }}
+                onClick={startReapplication}
+              >
+                Update details and resubmit
+                <ChevronRight size={16} style={{ marginLeft: 'auto' }} />
+              </button>
+            )}
+            {isAdmin && (
+              <button
+                style={{
+                  ...styles.menuItem,
+                  width: '100%',
+                  marginBottom: '10px',
+                  background: 'linear-gradient(135deg, rgba(255, 247, 230, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%)',
+                  border: '1px solid rgba(197, 160, 40, 0.22)',
+                  boxShadow: '0 6px 12px rgba(197, 160, 40, 0.08)'
+                }}
+                onClick={() => {
+                  onClose();
+                  onAdminClick();
+                }}
+              >
+                <div style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '8px',
+                  background: 'var(--surface-cream-strong)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: '0 2px 4px rgba(197, 160, 40, 0.1)'
+                }}>
+                  <ShieldAlert size={18} color="var(--accent-gold-dark)" />
+                </div>
+                <span style={{ fontWeight: 700, color: 'var(--accent-gold-dark)' }}>Admin Dashboard</span>
+                <ChevronRight size={16} color="var(--accent-gold-dark)" style={{ marginLeft: 'auto' }} />
+              </button>
+            )}
             <button style={{...styles.menuItem, width:'100%', marginBottom:'10px'}} onClick={() => setView('about')}>About us</button>
             <button style={{...styles.menuItem, width:'100%', color:'#EF4444'}} onClick={handleLogout}>Sign Out</button>
           </div>
@@ -379,8 +478,8 @@ const styles = {
   overlay: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,0.2)', zIndex: 199, transition: 'opacity 0.4s' },
   panel: {
     position: 'absolute', top: 0, width: '85%', maxWidth: '400px', height: '100%',
-    background: '#FFF', zIndex: 200, display: 'flex', flexDirection: 'column', 
-    padding: '40px 24px 24px', transition: 'right 0.4s cubic-bezier(0.16, 1, 0.3, 1)', 
+    background: '#FFF', zIndex: 200, display: 'flex', flexDirection: 'column',
+    padding: '40px 24px 24px', transition: 'right 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
     boxShadow: '-10px 0 30px rgba(0,0,0,0.05)'
   },
   header: { display: 'flex', justifyContent: 'flex-end', marginBottom: '20px' },
@@ -412,6 +511,8 @@ const styles = {
   verifiedBadge: { position: 'absolute', bottom: -2, right: -2, background: '#10B981', borderRadius: '50%', border: '2px solid #FFF' },
   statusTagVerified: { display: 'inline-block', marginTop: '16px', padding: '4px 12px', borderRadius: '20px', background: '#D1FAE5', color: '#065F46', fontSize: '11px', fontWeight: 700 },
   statusTagPending: { display: 'inline-block', marginTop: '16px', padding: '4px 12px', borderRadius: '20px', background: '#FEF3C7', color: '#92400E', fontSize: '11px', fontWeight: 700 },
+  statusTagRejected: { display: 'inline-block', marginTop: '16px', padding: '4px 12px', borderRadius: '20px', background: '#FEE2E2', color: '#991B1B', fontSize: '11px', fontWeight: 700 },
+  rejectionBox: { marginTop: '14px', padding: '12px', background: '#FFF1F2', border: '1px solid #FECDD3', borderRadius: '12px', color: '#991B1B', fontSize: '12px', lineHeight: 1.5, textAlign: 'left' },
   statGrid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '20px' },
   statItem: { padding: '16px', background: '#F8FAFC', borderRadius: '16px', textAlign: 'center' },
   statVal: { display: 'block', fontSize: '18px', fontWeight: 800, color: 'var(--accent-cyan)' },

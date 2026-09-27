@@ -1,0 +1,2987 @@
+{
+  "studyId": "sd198_25class",
+  "totalCases": 422,
+  "classes": [
+    "Eczema",
+    "Allergic Contact Dermatitis",
+    "Insect Bite",
+    "Urticaria",
+    "Psoriasis",
+    "Folliculitis",
+    "Irritant Contact Dermatitis",
+    "Tinea",
+    "Herpes Zoster",
+    "Drug Rash",
+    "Herpes Simplex",
+    "Impetigo",
+    "Acute dermatitis, NOS",
+    "Hypersensitivity",
+    "Acne",
+    "Pigmented purpuric eruption",
+    "Leukocytoclastic Vasculitis",
+    "Lichen planus/lichenoid eruption",
+    "Pityriasis rosea",
+    "Viral Exanthem",
+    "Lichen Simplex Chronicus",
+    "Stasis Dermatitis",
+    "Keratosis pilaris",
+    "CD - Contact dermatitis",
+    "Scabies"
+  ],
+  "cases": {
+    "sd198_pseudocase_00409": {
+      "caseId": "sd198_pseudocase_00409",
+      "imageId": "sd198_image_00409",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "f8e23200b8940174447c9d2e57edc7847df45b743fceae7901ebb46066896373"
+    },
+    "sd198_pseudocase_00410": {
+      "caseId": "sd198_pseudocase_00410",
+      "imageId": "sd198_image_00410",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "0589f16bfd919b89e5c5cd4f853ea172c0141ad21a211c41abca0b461aeef112"
+    },
+    "sd198_pseudocase_00411": {
+      "caseId": "sd198_pseudocase_00411",
+      "imageId": "sd198_image_00411",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "ea0e470b13221c0a67fcc8a8403d63c56aac9129741055f0601528c60d4e5205"
+    },
+    "sd198_pseudocase_00412": {
+      "caseId": "sd198_pseudocase_00412",
+      "imageId": "sd198_image_00412",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "ec506ac79add915108564286179d85d406fed4b36d1b7ce628c4c98e82e7aff8"
+    },
+    "sd198_pseudocase_00413": {
+      "caseId": "sd198_pseudocase_00413",
+      "imageId": "sd198_image_00413",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "e7da4f3e1b0341237bef80c8bf1a4b328a0b753a3c4e786ab0e1d09e986cfd61"
+    },
+    "sd198_pseudocase_00414": {
+      "caseId": "sd198_pseudocase_00414",
+      "imageId": "sd198_image_00414",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "0cd62fe53f4d245fde7ba16446aca293dd0e9958245419e9691413518931ae2b"
+    },
+    "sd198_pseudocase_00415": {
+      "caseId": "sd198_pseudocase_00415",
+      "imageId": "sd198_image_00415",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "53e1b8210c33c7f1ddd2b5a5b88162f393d1d4cbc6329da00422b47e9ae396a2"
+    },
+    "sd198_pseudocase_00416": {
+      "caseId": "sd198_pseudocase_00416",
+      "imageId": "sd198_image_00416",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "7f688a91bda9fc62becb921ea8858ccb12b65043712e215e30ff5921d64993e7"
+    },
+    "sd198_pseudocase_00417": {
+      "caseId": "sd198_pseudocase_00417",
+      "imageId": "sd198_image_00417",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "d97f1e7e7a85742e6ae15b1ea9d7291cf2edd742292d797d1f51d26fc04d3052"
+    },
+    "sd198_pseudocase_00418": {
+      "caseId": "sd198_pseudocase_00418",
+      "imageId": "sd198_image_00418",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "31f1cf3dde15d08944a93b1f9e32077c584abdb2767ef55f9e393a836e2c9723"
+    },
+    "sd198_pseudocase_00419": {
+      "caseId": "sd198_pseudocase_00419",
+      "imageId": "sd198_image_00419",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "3fef2a1beaab3d18d9e2165f8bcb82b886de7085e50fcac42b7307b16087de19"
+    },
+    "sd198_pseudocase_00420": {
+      "caseId": "sd198_pseudocase_00420",
+      "imageId": "sd198_image_00420",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "c8b72456287f8e067aec0017d9e05a312b1bd9e0613d4de7d0d2d00763e2cf07"
+    },
+    "sd198_pseudocase_00421": {
+      "caseId": "sd198_pseudocase_00421",
+      "imageId": "sd198_image_00421",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "5da293dfb352b51c632b6f13c0053c73a2f9c88615d806839cd49c42fcbcda46"
+    },
+    "sd198_pseudocase_00422": {
+      "caseId": "sd198_pseudocase_00422",
+      "imageId": "sd198_image_00422",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "e8f65234b0bcf3920c08d10085a2d79d67fa890090b269aa9b02f0979ea73d02"
+    },
+    "sd198_pseudocase_00423": {
+      "caseId": "sd198_pseudocase_00423",
+      "imageId": "sd198_image_00423",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "4a074c33d3edda40a0c1b8236930ea42f965fa837229fd48d10ae13a464d18a0"
+    },
+    "sd198_pseudocase_00424": {
+      "caseId": "sd198_pseudocase_00424",
+      "imageId": "sd198_image_00424",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "f8c229a8cc929c03db72b3075aebeef24a140c1aa44ab898e10e327d7eede22d"
+    },
+    "sd198_pseudocase_00425": {
+      "caseId": "sd198_pseudocase_00425",
+      "imageId": "sd198_image_00425",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "d658a75e4263db3468df1f3aa47f7d6bfb25ffef763a7497953c0447fdae6bba"
+    },
+    "sd198_pseudocase_00426": {
+      "caseId": "sd198_pseudocase_00426",
+      "imageId": "sd198_image_00426",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "998266ed1b23ec1dca78a10c7c2035a6a18eb69bfe274803d55658c1546ab996"
+    },
+    "sd198_pseudocase_00427": {
+      "caseId": "sd198_pseudocase_00427",
+      "imageId": "sd198_image_00427",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "22727fddedfd7317c9164539fe7cf595313e929b04436c08813b52c127dd53fa"
+    },
+    "sd198_pseudocase_00428": {
+      "caseId": "sd198_pseudocase_00428",
+      "imageId": "sd198_image_00428",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "30d3299f26fbfd26bd99051abd222be9d5fba5004571e08c2c97ac4c1efc7940"
+    },
+    "sd198_pseudocase_00429": {
+      "caseId": "sd198_pseudocase_00429",
+      "imageId": "sd198_image_00429",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "9af1bcb37e9ba9e628d329b0121013b00fce5c051cca4b65b5d266e2034c12b5"
+    },
+    "sd198_pseudocase_00430": {
+      "caseId": "sd198_pseudocase_00430",
+      "imageId": "sd198_image_00430",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "c7d968dd69540104d65ee034bae8ae330d3648845cccb0e834dda427be3c1e50"
+    },
+    "sd198_pseudocase_00431": {
+      "caseId": "sd198_pseudocase_00431",
+      "imageId": "sd198_image_00431",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "dc527df409c9e8c3ea079f9867090614fb7a3035920ca74830e8d31074158da1"
+    },
+    "sd198_pseudocase_00432": {
+      "caseId": "sd198_pseudocase_00432",
+      "imageId": "sd198_image_00432",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "e920126854fec990ef051b87ec4dc39b4c0a6652a72cd855f611b49ecbd60790"
+    },
+    "sd198_pseudocase_00433": {
+      "caseId": "sd198_pseudocase_00433",
+      "imageId": "sd198_image_00433",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "c7148198fe67e814842fd68a8477e60c6a531a4d403c155e08ff5a59a1e80f80"
+    },
+    "sd198_pseudocase_00434": {
+      "caseId": "sd198_pseudocase_00434",
+      "imageId": "sd198_image_00434",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "67329c56e44dbd3af0e41e442ef8dee9722d4406f3e30558b46075d052dadfa8"
+    },
+    "sd198_pseudocase_00435": {
+      "caseId": "sd198_pseudocase_00435",
+      "imageId": "sd198_image_00435",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "0b4cb7921a41b33b691340df1939452d73a27edb9b449d30307265bdd1525cf8"
+    },
+    "sd198_pseudocase_00436": {
+      "caseId": "sd198_pseudocase_00436",
+      "imageId": "sd198_image_00436",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "408bbe38e8dc5e98ff3199b064b00c632fcb9fa9c4e963f5fac48774680d3935"
+    },
+    "sd198_pseudocase_00437": {
+      "caseId": "sd198_pseudocase_00437",
+      "imageId": "sd198_image_00437",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "b84d0c0f5d4105850316de6672c515c36fc207d9deff6e5796a275de0d8192f2"
+    },
+    "sd198_pseudocase_00438": {
+      "caseId": "sd198_pseudocase_00438",
+      "imageId": "sd198_image_00438",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "2870b6dac0598067c82ae4856379d6ade1802ad860211a4c037487598b31c2c4"
+    },
+    "sd198_pseudocase_00439": {
+      "caseId": "sd198_pseudocase_00439",
+      "imageId": "sd198_image_00439",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "cee1502496c5470462b8b9d7d256e1841aa06e95b06afa59f392085b85d324ad"
+    },
+    "sd198_pseudocase_00440": {
+      "caseId": "sd198_pseudocase_00440",
+      "imageId": "sd198_image_00440",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "e44a45ece93e31903bc2a9ca575cdc7be673398753a80507129b39e0e8909f59"
+    },
+    "sd198_pseudocase_00441": {
+      "caseId": "sd198_pseudocase_00441",
+      "imageId": "sd198_image_00441",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "b2c591cf42c2feb87c5bab8af82e28a40f721eed07d65a45a900badd288df01a"
+    },
+    "sd198_pseudocase_00442": {
+      "caseId": "sd198_pseudocase_00442",
+      "imageId": "sd198_image_00442",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "6cdee41d86edd6152cf80547c5b3ec09abd9202a8abe09b18a5b2b193538e03f"
+    },
+    "sd198_pseudocase_00443": {
+      "caseId": "sd198_pseudocase_00443",
+      "imageId": "sd198_image_00443",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "2aa994ae0715590cd70c162dcd0dd6483c904184c2fa5dd683482f074f6118a0"
+    },
+    "sd198_pseudocase_00444": {
+      "caseId": "sd198_pseudocase_00444",
+      "imageId": "sd198_image_00444",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "0ae9ed3c84be8f08fb0244d9f56fb6f138eecbaed47014360d6a94ce3ee5e3d7"
+    },
+    "sd198_pseudocase_00445": {
+      "caseId": "sd198_pseudocase_00445",
+      "imageId": "sd198_image_00445",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "68114834e334b5382e2ed2eb63591cb3a25823d3e2ed6ccc65ef0b35128d6e24"
+    },
+    "sd198_pseudocase_00446": {
+      "caseId": "sd198_pseudocase_00446",
+      "imageId": "sd198_image_00446",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "fc5b001a4bb49e85daedba0ed1aac05dfb474e22a52d00e16a574a284a17ae7a"
+    },
+    "sd198_pseudocase_00447": {
+      "caseId": "sd198_pseudocase_00447",
+      "imageId": "sd198_image_00447",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "20471f9ec05e59fa65153d4671c97e90a2bf49ee7326ea611cc2c339085bf7c8"
+    },
+    "sd198_pseudocase_00448": {
+      "caseId": "sd198_pseudocase_00448",
+      "imageId": "sd198_image_00448",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "dc8d0f57b9e94c9fd437e5eda195f1b98149fa72fbb0292c2a4a013fc939584a"
+    },
+    "sd198_pseudocase_00449": {
+      "caseId": "sd198_pseudocase_00449",
+      "imageId": "sd198_image_00449",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "7d4744ef4d4731ec5c0fc40b3a332b03aa858faf9b0ddbd8a36658a39b11a2ab"
+    },
+    "sd198_pseudocase_00450": {
+      "caseId": "sd198_pseudocase_00450",
+      "imageId": "sd198_image_00450",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "48f3451c12078b752272c1a88ce3106051c6dbbec09f01f771d29bcde16fed16"
+    },
+    "sd198_pseudocase_00451": {
+      "caseId": "sd198_pseudocase_00451",
+      "imageId": "sd198_image_00451",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "0e2454c4bbb7b13187059eede0b062cce6720addb555c9c374099c5eb59a3bde"
+    },
+    "sd198_pseudocase_00452": {
+      "caseId": "sd198_pseudocase_00452",
+      "imageId": "sd198_image_00452",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "e6fd79ea2241d047e6488c30bbaaa6b65beebbbb89b5857944121f889604fe8d"
+    },
+    "sd198_pseudocase_00453": {
+      "caseId": "sd198_pseudocase_00453",
+      "imageId": "sd198_image_00453",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "70a6e219c6523540dfe9e857b15278c77dad640a5e766883db15da3e026054a7"
+    },
+    "sd198_pseudocase_00454": {
+      "caseId": "sd198_pseudocase_00454",
+      "imageId": "sd198_image_00454",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "294d94f4a3bb995bf1085a11b53f5168042864e99dc20a6f5a6d9647df6daf7d"
+    },
+    "sd198_pseudocase_00455": {
+      "caseId": "sd198_pseudocase_00455",
+      "imageId": "sd198_image_00455",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "17b0ec5963d00b055d322bb0ffef4fa556c75e526a5ef2ee7afc5db89c7cb385"
+    },
+    "sd198_pseudocase_00456": {
+      "caseId": "sd198_pseudocase_00456",
+      "imageId": "sd198_image_00456",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "77c4bf84f4e5378c1cdb30170f46ecc33b7f84667e9d6a260227fc9ae16bcecb"
+    },
+    "sd198_pseudocase_00457": {
+      "caseId": "sd198_pseudocase_00457",
+      "imageId": "sd198_image_00457",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "03eaeedaa68bc7dc6bf3d8b77c939b791cd3d32fe68e0eec57ff3153ea8bd447"
+    },
+    "sd198_pseudocase_00458": {
+      "caseId": "sd198_pseudocase_00458",
+      "imageId": "sd198_image_00458",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "eab41f64c2552b4c88c38db44b0004a1db42380338baa38d2938f4b0619232bf"
+    },
+    "sd198_pseudocase_00459": {
+      "caseId": "sd198_pseudocase_00459",
+      "imageId": "sd198_image_00459",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "eb2fd6751d4bb766b20836457e18f290e0ef596095f9a870e77bfdc4caadb834"
+    },
+    "sd198_pseudocase_00460": {
+      "caseId": "sd198_pseudocase_00460",
+      "imageId": "sd198_image_00460",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "a93857a00768550715bac6bed23ca51e45a385f395ad46367fd3848fc60cfadc"
+    },
+    "sd198_pseudocase_00461": {
+      "caseId": "sd198_pseudocase_00461",
+      "imageId": "sd198_image_00461",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "d905e9cef81b20249b779499ceadf15bfe38844a757bc48dd41f3a496bffd909"
+    },
+    "sd198_pseudocase_00462": {
+      "caseId": "sd198_pseudocase_00462",
+      "imageId": "sd198_image_00462",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "5e177e6e96aea83f9b0aee3a96f4e0d4bb3e6f468994b30060523d5e53ec1bf7"
+    },
+    "sd198_pseudocase_00463": {
+      "caseId": "sd198_pseudocase_00463",
+      "imageId": "sd198_image_00463",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "0d9a80e44633ab464665f2be4e5e3158d7e2872dc7a0e77e4a604ffbe276712f"
+    },
+    "sd198_pseudocase_00464": {
+      "caseId": "sd198_pseudocase_00464",
+      "imageId": "sd198_image_00464",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "19072c25b7faf58433f9dee68710845820f04014e533f62713434ec094fd3583"
+    },
+    "sd198_pseudocase_00465": {
+      "caseId": "sd198_pseudocase_00465",
+      "imageId": "sd198_image_00465",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "6282e4d482e439d99f37c5969acb2c16eaa896f9147270200ca746c480bccec1"
+    },
+    "sd198_pseudocase_00466": {
+      "caseId": "sd198_pseudocase_00466",
+      "imageId": "sd198_image_00466",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "078b08d26fb1fd572038d06f28e833a140d9e9801d0bd8f2b1622f479abbab27"
+    },
+    "sd198_pseudocase_00467": {
+      "caseId": "sd198_pseudocase_00467",
+      "imageId": "sd198_image_00467",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "0d72fa70f7ea456d0c7851a896b9749f321ebc69576762885f4c06429690f63c"
+    },
+    "sd198_pseudocase_00468": {
+      "caseId": "sd198_pseudocase_00468",
+      "imageId": "sd198_image_00468",
+      "trueLabel": "Allergic Contact Dermatitis",
+      "trueLabelIndex": 1,
+      "sha256": "42c9a3f245169a1c89d1293d23915aa841914af491168b5786170662abe8f598"
+    },
+    "sd198_pseudocase_01967": {
+      "caseId": "sd198_pseudocase_01967",
+      "imageId": "sd198_image_01967",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "0ab1a2370398dbb30fb2d82797fa8a2d69804c146929974bf0406465db77d3a2"
+    },
+    "sd198_pseudocase_01968": {
+      "caseId": "sd198_pseudocase_01968",
+      "imageId": "sd198_image_01968",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "a2d1d1e954f9f59ec7402c28990bb106725ab2b8fecb6d99f95ccc08f36b99ce"
+    },
+    "sd198_pseudocase_01969": {
+      "caseId": "sd198_pseudocase_01969",
+      "imageId": "sd198_image_01969",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "c6515add48b177aa22e9e84d07eb7aee0c38bef4c31ed5d1da30966065b2aaa3"
+    },
+    "sd198_pseudocase_01970": {
+      "caseId": "sd198_pseudocase_01970",
+      "imageId": "sd198_image_01970",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "33f5d868d7a331672e460af5ef99951171c1fef6082c5d7792fe074fb8434bcf"
+    },
+    "sd198_pseudocase_01971": {
+      "caseId": "sd198_pseudocase_01971",
+      "imageId": "sd198_image_01971",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "0d851d8dfd69c7d9758ff9ac9351b0521c24f19593a29f632e2ec364abcc97eb"
+    },
+    "sd198_pseudocase_01972": {
+      "caseId": "sd198_pseudocase_01972",
+      "imageId": "sd198_image_01972",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "fd3a9a75ed087271c4058b9244129708fc8e1fac60c44d62893fdd856622515b"
+    },
+    "sd198_pseudocase_01973": {
+      "caseId": "sd198_pseudocase_01973",
+      "imageId": "sd198_image_01973",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "ab88da23cd14db2e7cc19d904aef4fa1e8712e40f0d9a84bc606b2c45dae2ade"
+    },
+    "sd198_pseudocase_01974": {
+      "caseId": "sd198_pseudocase_01974",
+      "imageId": "sd198_image_01974",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "d8ef351a9a760ca5542009efa5b174d3dd478e3bb1bba5bb63a32f19600eba91"
+    },
+    "sd198_pseudocase_01975": {
+      "caseId": "sd198_pseudocase_01975",
+      "imageId": "sd198_image_01975",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "d672f224a9196c95c42ee186945ad956924d92b178aa5ab338e558c9b6671cc4"
+    },
+    "sd198_pseudocase_01976": {
+      "caseId": "sd198_pseudocase_01976",
+      "imageId": "sd198_image_01976",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "82ee8b91f4386b53fd2fd33cd08951cb2a7286d78af970236418f3f5496794f9"
+    },
+    "sd198_pseudocase_01977": {
+      "caseId": "sd198_pseudocase_01977",
+      "imageId": "sd198_image_01977",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "7ca5cd8072f64a8a8216fa0a38821e067b1d24d55d47ea1db2016a542c43c5ce"
+    },
+    "sd198_pseudocase_01978": {
+      "caseId": "sd198_pseudocase_01978",
+      "imageId": "sd198_image_01978",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "ce0fada3c964a2f5a7fa4408d46f5447b705c30c86a870945ef7d0f854859fa2"
+    },
+    "sd198_pseudocase_01979": {
+      "caseId": "sd198_pseudocase_01979",
+      "imageId": "sd198_image_01979",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "0f18ef991df8ee33f39f7e8070b85473490c4c6eabb4c65db7a0698a6af802a1"
+    },
+    "sd198_pseudocase_01980": {
+      "caseId": "sd198_pseudocase_01980",
+      "imageId": "sd198_image_01980",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "7009ff8b6a2cbfae4ff37bf43f39cad371f5e4a66dcc138456320b5041089e47"
+    },
+    "sd198_pseudocase_01981": {
+      "caseId": "sd198_pseudocase_01981",
+      "imageId": "sd198_image_01981",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "ff3ed4a2a2a2477922634d613337ccc4234024abe0ddb23f1f1cdeff687c46f0"
+    },
+    "sd198_pseudocase_01982": {
+      "caseId": "sd198_pseudocase_01982",
+      "imageId": "sd198_image_01982",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "e38cfc6d393312aa7a0fc6940ec835d69ebfc589cd1cd543f642eb157f6280a5"
+    },
+    "sd198_pseudocase_01983": {
+      "caseId": "sd198_pseudocase_01983",
+      "imageId": "sd198_image_01983",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "7c0958c555ea830efd5b775fade6199dd2c3f34b95ce2edc231f19f452dcae49"
+    },
+    "sd198_pseudocase_01984": {
+      "caseId": "sd198_pseudocase_01984",
+      "imageId": "sd198_image_01984",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "c44a13e08aca4edcce9498ce32e690a0222242fc095701620894ffed590ad59e"
+    },
+    "sd198_pseudocase_01985": {
+      "caseId": "sd198_pseudocase_01985",
+      "imageId": "sd198_image_01985",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "a9f2a13d56054ec5c438d94a4a484214a2b4d4bb8cd5b3f9dd63a97fe6508045"
+    },
+    "sd198_pseudocase_01986": {
+      "caseId": "sd198_pseudocase_01986",
+      "imageId": "sd198_image_01986",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "502df6b24545e1e4460e770ac68fe03ae569680067b900c571b8dd3efaf6760b"
+    },
+    "sd198_pseudocase_01987": {
+      "caseId": "sd198_pseudocase_01987",
+      "imageId": "sd198_image_01987",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "2536c10da10b8c64aaad237c41160ecaeed0da03914ecafd584765beb57d3078"
+    },
+    "sd198_pseudocase_01988": {
+      "caseId": "sd198_pseudocase_01988",
+      "imageId": "sd198_image_01988",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "64159f6166405446c24098d453719574307e81247b7ea9b00b0b610c7ba0b155"
+    },
+    "sd198_pseudocase_01989": {
+      "caseId": "sd198_pseudocase_01989",
+      "imageId": "sd198_image_01989",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "ed237de35735dca8a083b498be1970c9f723bb355e90d90583fb008178e6375f"
+    },
+    "sd198_pseudocase_01990": {
+      "caseId": "sd198_pseudocase_01990",
+      "imageId": "sd198_image_01990",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "d67102bc3571a0f603832fb3ffef0a0ee51eeb9a968bdc9f233db46a59099a1f"
+    },
+    "sd198_pseudocase_01991": {
+      "caseId": "sd198_pseudocase_01991",
+      "imageId": "sd198_image_01991",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "ba587ae10f4318e9a764a8fdef3ede70a399412b1a3292ce22bc1c7ab1065b84"
+    },
+    "sd198_pseudocase_01992": {
+      "caseId": "sd198_pseudocase_01992",
+      "imageId": "sd198_image_01992",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "35934760875d7df3313d85e6cd96cf0aa97aacbb63fa596c97e2acb8d4321de8"
+    },
+    "sd198_pseudocase_01993": {
+      "caseId": "sd198_pseudocase_01993",
+      "imageId": "sd198_image_01993",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "58620f0ed1b1e921236672987eae4d66c4c5d92b9a22b23dfe035be35079d930"
+    },
+    "sd198_pseudocase_01994": {
+      "caseId": "sd198_pseudocase_01994",
+      "imageId": "sd198_image_01994",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "296a5de41d9d0c656f798f4c1ce5b7be4066c14e4b29a8077535df6d2ce027ac"
+    },
+    "sd198_pseudocase_01995": {
+      "caseId": "sd198_pseudocase_01995",
+      "imageId": "sd198_image_01995",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "56e971bfba6cf7999743a412306a1b4204e1a9d9a041cda3daa6c58afe208e08"
+    },
+    "sd198_pseudocase_01996": {
+      "caseId": "sd198_pseudocase_01996",
+      "imageId": "sd198_image_01996",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "0d2110beb0244de3dd6489e07c677dcdf93e27afe01a760bcd376bb2d3274901"
+    },
+    "sd198_pseudocase_01997": {
+      "caseId": "sd198_pseudocase_01997",
+      "imageId": "sd198_image_01997",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "9a83fd7e5c00132731d6d71213b0e13490bcd4db8b8049e7a9d826d79d4adfc4"
+    },
+    "sd198_pseudocase_01998": {
+      "caseId": "sd198_pseudocase_01998",
+      "imageId": "sd198_image_01998",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "e45aeec7ede341e25f879f74fadc4ba1057a35ca401b1ec952d4af8cbbed5862"
+    },
+    "sd198_pseudocase_01999": {
+      "caseId": "sd198_pseudocase_01999",
+      "imageId": "sd198_image_01999",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "f4c494499cd6c1eb272984edee9b5df9f51e8cc6eac89c9a494eaa5b9cd0283e"
+    },
+    "sd198_pseudocase_02000": {
+      "caseId": "sd198_pseudocase_02000",
+      "imageId": "sd198_image_02000",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "cc4a342d00554d77e7fc572ddc21d1d110864fdd70a18ac91c5d34c35d27feeb"
+    },
+    "sd198_pseudocase_02001": {
+      "caseId": "sd198_pseudocase_02001",
+      "imageId": "sd198_image_02001",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "369d937dcf2c3ee59df29cd604cb5e01ec9d32300d5861a39c4d64b53b140a72"
+    },
+    "sd198_pseudocase_02002": {
+      "caseId": "sd198_pseudocase_02002",
+      "imageId": "sd198_image_02002",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "e195a6779b97405a413f1403e37ad596b06b5ad38835023115f2f28157f7bc9e"
+    },
+    "sd198_pseudocase_02003": {
+      "caseId": "sd198_pseudocase_02003",
+      "imageId": "sd198_image_02003",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "dda950516afe1aa489a589fbc7c3ba51f0ae53dea8afbe972d0e3d7859bf1b95"
+    },
+    "sd198_pseudocase_02004": {
+      "caseId": "sd198_pseudocase_02004",
+      "imageId": "sd198_image_02004",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "dda950516afe1aa489a589fbc7c3ba51f0ae53dea8afbe972d0e3d7859bf1b95"
+    },
+    "sd198_pseudocase_02005": {
+      "caseId": "sd198_pseudocase_02005",
+      "imageId": "sd198_image_02005",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "823f8673ad10129f9f3e5d7e10165463a4956a5f7688492e938278a71aa11257"
+    },
+    "sd198_pseudocase_02006": {
+      "caseId": "sd198_pseudocase_02006",
+      "imageId": "sd198_image_02006",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "50d0c99593c906dd90cd551658b754a4b91c81f422f3cb04834d50cae2e00c26"
+    },
+    "sd198_pseudocase_02007": {
+      "caseId": "sd198_pseudocase_02007",
+      "imageId": "sd198_image_02007",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "50d0c99593c906dd90cd551658b754a4b91c81f422f3cb04834d50cae2e00c26"
+    },
+    "sd198_pseudocase_02008": {
+      "caseId": "sd198_pseudocase_02008",
+      "imageId": "sd198_image_02008",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "2d7cb0a72652011ed327c4d852164c04df08ec1431618eacb0c9ced17e0eacf0"
+    },
+    "sd198_pseudocase_02009": {
+      "caseId": "sd198_pseudocase_02009",
+      "imageId": "sd198_image_02009",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "6c31665dabf02182f4e07d8efc5a0e074a48a340b19b6004f1805bbe6aa909c7"
+    },
+    "sd198_pseudocase_02010": {
+      "caseId": "sd198_pseudocase_02010",
+      "imageId": "sd198_image_02010",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "c489a45b91e49a41b1ea718a077e8761c03dede29b0a755491b7dd30ca1dfc1f"
+    },
+    "sd198_pseudocase_02011": {
+      "caseId": "sd198_pseudocase_02011",
+      "imageId": "sd198_image_02011",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "3e559401cacc01cd9e7cd967826df164e60a48bb9cd619e0510d1295eede5af3"
+    },
+    "sd198_pseudocase_02012": {
+      "caseId": "sd198_pseudocase_02012",
+      "imageId": "sd198_image_02012",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "9f5c3dd726fc744b53013cae767874e39054d43f3acf293476080f0cc09b33dc"
+    },
+    "sd198_pseudocase_02013": {
+      "caseId": "sd198_pseudocase_02013",
+      "imageId": "sd198_image_02013",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "8ed8a701b9f799be67f0ea8891294948b75420103866fd6de318c0761915fa50"
+    },
+    "sd198_pseudocase_02014": {
+      "caseId": "sd198_pseudocase_02014",
+      "imageId": "sd198_image_02014",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "a5c0bb2b4af10c553ea4d8e08d4aeddef6de1e88cd0c1175bfc1752e5ce1af7e"
+    },
+    "sd198_pseudocase_02015": {
+      "caseId": "sd198_pseudocase_02015",
+      "imageId": "sd198_image_02015",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "acb5c9b0cf51dbbdd0957a90bf2164d071c0240721d08109ccbf53344bbd052d"
+    },
+    "sd198_pseudocase_02016": {
+      "caseId": "sd198_pseudocase_02016",
+      "imageId": "sd198_image_02016",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "fe6462afdaf301231a7efc981eee6f67e724eef1f4913e64fa25c8ce1a95da50"
+    },
+    "sd198_pseudocase_02017": {
+      "caseId": "sd198_pseudocase_02017",
+      "imageId": "sd198_image_02017",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "67aff03119e8ccfd010e0f3f6c13ea65d5e0afcc6d013166f364bf7764d9256a"
+    },
+    "sd198_pseudocase_02018": {
+      "caseId": "sd198_pseudocase_02018",
+      "imageId": "sd198_image_02018",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "7aab9a60908242022f31a8ebc8ddb419e7ec0c990f620d14d8e4f2b03a343754"
+    },
+    "sd198_pseudocase_02019": {
+      "caseId": "sd198_pseudocase_02019",
+      "imageId": "sd198_image_02019",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "9113b4de907f1146695ba388fb1b4d8fe1807522b64331759fa20eb0724e5c09"
+    },
+    "sd198_pseudocase_02020": {
+      "caseId": "sd198_pseudocase_02020",
+      "imageId": "sd198_image_02020",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "20d062fc1fa61b24f5063c5ed1582f406a9f62f00bf0608705f6db08d37ce227"
+    },
+    "sd198_pseudocase_02021": {
+      "caseId": "sd198_pseudocase_02021",
+      "imageId": "sd198_image_02021",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "cb09af9f444e39665254c50c8bcadb7386ef66b288bf6dbe3c206e9f4d6f9f3a"
+    },
+    "sd198_pseudocase_02022": {
+      "caseId": "sd198_pseudocase_02022",
+      "imageId": "sd198_image_02022",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "19f7378aecc0dac5ffa7dd21800c3d0c2122dba1579472ff5f6cfd91e9409e4d"
+    },
+    "sd198_pseudocase_02023": {
+      "caseId": "sd198_pseudocase_02023",
+      "imageId": "sd198_image_02023",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "28c2b2a79bb5ebbb529358fc9d0482d005be986472171e4749b8d580998e8c38"
+    },
+    "sd198_pseudocase_02024": {
+      "caseId": "sd198_pseudocase_02024",
+      "imageId": "sd198_image_02024",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "4a8f6c4397c8475a74b229b43afa426c6a398abd39a47f417924db4ce3a64306"
+    },
+    "sd198_pseudocase_02025": {
+      "caseId": "sd198_pseudocase_02025",
+      "imageId": "sd198_image_02025",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "27189b30e052387a9849df346bbbec4a6d165f961a683a2c9759c88cc8d665e5"
+    },
+    "sd198_pseudocase_02026": {
+      "caseId": "sd198_pseudocase_02026",
+      "imageId": "sd198_image_02026",
+      "trueLabel": "Eczema",
+      "trueLabelIndex": 0,
+      "sha256": "7e7571503d9c60191919cdcb278881e4b7f6313f84abe04dd9f07699f7a74c48"
+    },
+    "sd198_pseudocase_02755": {
+      "caseId": "sd198_pseudocase_02755",
+      "imageId": "sd198_image_02755",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "d4cb554e22aa74c6d49f45aea55544a8d9dd6e0c3fef17c57036a6ae1aeec755"
+    },
+    "sd198_pseudocase_02756": {
+      "caseId": "sd198_pseudocase_02756",
+      "imageId": "sd198_image_02756",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "1fe52d5da8f501a72f783ee25cf06b386ca330bcfc633d492b4fd8dbd454bb96"
+    },
+    "sd198_pseudocase_02757": {
+      "caseId": "sd198_pseudocase_02757",
+      "imageId": "sd198_image_02757",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "2791f00f87bf8b5803b02959e29e1edfa2c471a6712440f917eeec9582da129a"
+    },
+    "sd198_pseudocase_02758": {
+      "caseId": "sd198_pseudocase_02758",
+      "imageId": "sd198_image_02758",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "64ef623889c00a918dbf6e69233875192c4a5010dc0380ea24a5b28de67bd9f1"
+    },
+    "sd198_pseudocase_02759": {
+      "caseId": "sd198_pseudocase_02759",
+      "imageId": "sd198_image_02759",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "99d6a190a53439acceb47d166382f33c959b98dcd7192a58cc4625ca8b58acac"
+    },
+    "sd198_pseudocase_02760": {
+      "caseId": "sd198_pseudocase_02760",
+      "imageId": "sd198_image_02760",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "a4f226962cc0f1b1aa8a8b7abdbba6ada7861a846769bb696f95f732251a6df7"
+    },
+    "sd198_pseudocase_02761": {
+      "caseId": "sd198_pseudocase_02761",
+      "imageId": "sd198_image_02761",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "f4ad2a0abd35f330512ba2147517a48d210edeb7731e503025b775131c12f91f"
+    },
+    "sd198_pseudocase_02762": {
+      "caseId": "sd198_pseudocase_02762",
+      "imageId": "sd198_image_02762",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "0154962e80a49bca277bff5bf72622a9641a2f901f8bb2c153e0d002b3442f48"
+    },
+    "sd198_pseudocase_02763": {
+      "caseId": "sd198_pseudocase_02763",
+      "imageId": "sd198_image_02763",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "df23f8c84953eda4947c4824c8c2b0494baf4c72dadcf874827073c499b128b7"
+    },
+    "sd198_pseudocase_02764": {
+      "caseId": "sd198_pseudocase_02764",
+      "imageId": "sd198_image_02764",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "4b5cedd17511bd9284f0e630c32778c551fb2ab41c2d69cfe07ccd56f7be816e"
+    },
+    "sd198_pseudocase_02765": {
+      "caseId": "sd198_pseudocase_02765",
+      "imageId": "sd198_image_02765",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "fb29eb77a22051f0e64f97cb550f64e8bf55df3c21785ec68bb331507233fb78"
+    },
+    "sd198_pseudocase_02766": {
+      "caseId": "sd198_pseudocase_02766",
+      "imageId": "sd198_image_02766",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "78ff28a2d414ded6aae752e4705f48fe017f9f86fafcc7b065a26ebabba70345"
+    },
+    "sd198_pseudocase_02767": {
+      "caseId": "sd198_pseudocase_02767",
+      "imageId": "sd198_image_02767",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "da61d46bdc6ffc6accff2907bc15bbeb258d9ac34c44031f51ded4f92159a5aa"
+    },
+    "sd198_pseudocase_02768": {
+      "caseId": "sd198_pseudocase_02768",
+      "imageId": "sd198_image_02768",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "6f4c2a3dedab055610ad79c647bfa200b78f0be8ae39dc37faf9a3a8d9e901a3"
+    },
+    "sd198_pseudocase_02769": {
+      "caseId": "sd198_pseudocase_02769",
+      "imageId": "sd198_image_02769",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "4e8a21f0caaba3b1c082b54aef110760998bf0221ee434e8260416ad9bd84005"
+    },
+    "sd198_pseudocase_02770": {
+      "caseId": "sd198_pseudocase_02770",
+      "imageId": "sd198_image_02770",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "1d92eb30f001960059dd20dcff98d53bbef397470a9ea2f066842a1e9483639f"
+    },
+    "sd198_pseudocase_02771": {
+      "caseId": "sd198_pseudocase_02771",
+      "imageId": "sd198_image_02771",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "9176b381c90e62be30d0ff66b8562dc53af498db9402be6a9907da1496cd9a94"
+    },
+    "sd198_pseudocase_02772": {
+      "caseId": "sd198_pseudocase_02772",
+      "imageId": "sd198_image_02772",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "e1e7a03d5f302d15858c0b794ea48a28d1226ff96318dc508ac8fcdda9ef8f96"
+    },
+    "sd198_pseudocase_02773": {
+      "caseId": "sd198_pseudocase_02773",
+      "imageId": "sd198_image_02773",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "62c7056f94df3a8baa99fae8c842c0e940622e2794a14f50c9906af65145709a"
+    },
+    "sd198_pseudocase_02774": {
+      "caseId": "sd198_pseudocase_02774",
+      "imageId": "sd198_image_02774",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "0dd6c7cb70d50d8718cabd3f7f591427df1d78af1fb728421b2906c5f993406c"
+    },
+    "sd198_pseudocase_02775": {
+      "caseId": "sd198_pseudocase_02775",
+      "imageId": "sd198_image_02775",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "0d6b26529c5d809d7dabdd6c33b64d00cad67d4290319cb67e86af3132df06c5"
+    },
+    "sd198_pseudocase_02776": {
+      "caseId": "sd198_pseudocase_02776",
+      "imageId": "sd198_image_02776",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "3d5713a74c1d835d75acabd095ae066edd9f6d9b9ac31cde6bff73cdbcffe83d"
+    },
+    "sd198_pseudocase_02777": {
+      "caseId": "sd198_pseudocase_02777",
+      "imageId": "sd198_image_02777",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "5145a1e25e5d587e81aed80138ff50b9d3bc965ddc28669933512eec1d10522c"
+    },
+    "sd198_pseudocase_02778": {
+      "caseId": "sd198_pseudocase_02778",
+      "imageId": "sd198_image_02778",
+      "trueLabel": "Herpes Zoster",
+      "trueLabelIndex": 8,
+      "sha256": "efea4b037339fedb8b0b1d51146ce1cb7613680bf5d888b4ffa137e4854e5825"
+    },
+    "sd198_pseudocase_02956": {
+      "caseId": "sd198_pseudocase_02956",
+      "imageId": "sd198_image_02956",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "87c662132d242601bacad2b7ca8f60613d5da3e1a1e4dbcddaaef8577e651d39"
+    },
+    "sd198_pseudocase_02957": {
+      "caseId": "sd198_pseudocase_02957",
+      "imageId": "sd198_image_02957",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "24cab3c27412c2c9925b79e237e506d361e128c7f706eb836d6028118b0aaa5a"
+    },
+    "sd198_pseudocase_02958": {
+      "caseId": "sd198_pseudocase_02958",
+      "imageId": "sd198_image_02958",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "0f4f540b78b4986bf68f1a9b9ec033bf0217f71b08b8bff0ffc1363895218e1f"
+    },
+    "sd198_pseudocase_02959": {
+      "caseId": "sd198_pseudocase_02959",
+      "imageId": "sd198_image_02959",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "47bf13899a0e05cb76326a69517509ad5489d52ce1b5e8c4b1fca73c1145fe40"
+    },
+    "sd198_pseudocase_02960": {
+      "caseId": "sd198_pseudocase_02960",
+      "imageId": "sd198_image_02960",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "4116f1cd74f00ed8aa896dfc42a4b0078c7cebd4ad29d5d94250d880a27185f5"
+    },
+    "sd198_pseudocase_02961": {
+      "caseId": "sd198_pseudocase_02961",
+      "imageId": "sd198_image_02961",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "4630aa30f361c628447971e7bd866c9e6859e25492aae09775b269fd8eaf73ef"
+    },
+    "sd198_pseudocase_02962": {
+      "caseId": "sd198_pseudocase_02962",
+      "imageId": "sd198_image_02962",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "c4f81419a469b39a5d358af4f32dfed745d282785d0b81b014d0ba892bc058c4"
+    },
+    "sd198_pseudocase_02963": {
+      "caseId": "sd198_pseudocase_02963",
+      "imageId": "sd198_image_02963",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "4d2a4c997a3f07bc6d8526a360282e000c43aaa6de2747edb13886680a7522c5"
+    },
+    "sd198_pseudocase_02964": {
+      "caseId": "sd198_pseudocase_02964",
+      "imageId": "sd198_image_02964",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "09ca623d5f7eff8ee80b258a3a1c7d27df2608efaf640ecf29d97eebd9b035a5"
+    },
+    "sd198_pseudocase_02965": {
+      "caseId": "sd198_pseudocase_02965",
+      "imageId": "sd198_image_02965",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "3d877ca3cdbbb489ad3b0353c50593a8f09646428f16ffa2e19caa09ea1a3235"
+    },
+    "sd198_pseudocase_02966": {
+      "caseId": "sd198_pseudocase_02966",
+      "imageId": "sd198_image_02966",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "74f8558c84572b5c02b16912af9c0b4dee8f790323ba5ee2b0e92d0b2b677895"
+    },
+    "sd198_pseudocase_02967": {
+      "caseId": "sd198_pseudocase_02967",
+      "imageId": "sd198_image_02967",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "2730679bc6e4147b842aa8a9fc87b336422c63a97441571d1ab9a1c51d17789b"
+    },
+    "sd198_pseudocase_02968": {
+      "caseId": "sd198_pseudocase_02968",
+      "imageId": "sd198_image_02968",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "00976a794e006b8f316933643a417e834341ba8234ff2fc2b4363555232f7794"
+    },
+    "sd198_pseudocase_02969": {
+      "caseId": "sd198_pseudocase_02969",
+      "imageId": "sd198_image_02969",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "ada3b1daf4219687fd56dc28b173c3b5d330bab2bf2ceef5c56f89ad7017a862"
+    },
+    "sd198_pseudocase_02970": {
+      "caseId": "sd198_pseudocase_02970",
+      "imageId": "sd198_image_02970",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "3232c4a3c2a00d7e90a0dad035d05ce768aee6748f99798df93ff9f917077599"
+    },
+    "sd198_pseudocase_02971": {
+      "caseId": "sd198_pseudocase_02971",
+      "imageId": "sd198_image_02971",
+      "trueLabel": "Impetigo",
+      "trueLabelIndex": 11,
+      "sha256": "840dc7912afb13f6f7f258c1bd23c0f54cda5fc7513eef2e50d332f70ac998b8"
+    },
+    "sd198_pseudocase_03223": {
+      "caseId": "sd198_pseudocase_03223",
+      "imageId": "sd198_image_03223",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "f4ca9b466aeb117976f685977be2b14f9c9f6c2e6da82cda540d3158c135c86d"
+    },
+    "sd198_pseudocase_03224": {
+      "caseId": "sd198_pseudocase_03224",
+      "imageId": "sd198_image_03224",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "3bab4ba1ef4de48e4b5d595970e89cb2287364dd2eb0b8dab50c3eb910ed5aa2"
+    },
+    "sd198_pseudocase_03225": {
+      "caseId": "sd198_pseudocase_03225",
+      "imageId": "sd198_image_03225",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "1e4c96c640c0d4da7929fa3b73bc06fefecb29b854d6ee63ded167d7db83a850"
+    },
+    "sd198_pseudocase_03226": {
+      "caseId": "sd198_pseudocase_03226",
+      "imageId": "sd198_image_03226",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "c8d1539f4f8ad9d62fed8abb4b5cd592445bcf82b4a02224edf5f3ea146d2ce8"
+    },
+    "sd198_pseudocase_03227": {
+      "caseId": "sd198_pseudocase_03227",
+      "imageId": "sd198_image_03227",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "61dfb931d48528d45ce05222e10e1d7ef5504a7db595db178d7cfd3fc2d59a7c"
+    },
+    "sd198_pseudocase_03228": {
+      "caseId": "sd198_pseudocase_03228",
+      "imageId": "sd198_image_03228",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "ee088633bf0f1b07490bc1f1b14a7e113dcd4c09fde0386d7faa15919b2cb910"
+    },
+    "sd198_pseudocase_03229": {
+      "caseId": "sd198_pseudocase_03229",
+      "imageId": "sd198_image_03229",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "1fbaee0816cd61da3040925d4d60a9c714f62055fcd26f4777cb39c2df190a8a"
+    },
+    "sd198_pseudocase_03230": {
+      "caseId": "sd198_pseudocase_03230",
+      "imageId": "sd198_image_03230",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "1a5d7ca8b7a83dc557a4f750b0f0f85055b82f27c1a9b3d7b6feaf474f3073d5"
+    },
+    "sd198_pseudocase_03231": {
+      "caseId": "sd198_pseudocase_03231",
+      "imageId": "sd198_image_03231",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "790b5725ceedf1806fb3f3b129b469d211a2f70580c25a4f0b3881f973091708"
+    },
+    "sd198_pseudocase_03232": {
+      "caseId": "sd198_pseudocase_03232",
+      "imageId": "sd198_image_03232",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "8b25f65051100404e152aa5313135ad1b9f37d51760987d711d97788ac039fb9"
+    },
+    "sd198_pseudocase_03233": {
+      "caseId": "sd198_pseudocase_03233",
+      "imageId": "sd198_image_03233",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "7c7978bb2a8dd03a987097d0f02b1e90e2eab9c6e225813f18b3bd26763fc508"
+    },
+    "sd198_pseudocase_03234": {
+      "caseId": "sd198_pseudocase_03234",
+      "imageId": "sd198_image_03234",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "00464d3b94e12f3d7dbeaecbee9a3ee210708bce019f16574656bb828b8c0db8"
+    },
+    "sd198_pseudocase_03235": {
+      "caseId": "sd198_pseudocase_03235",
+      "imageId": "sd198_image_03235",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "ed7403d6c58d6fbb9945000d81958e58953e568c6b51551f0be28659cb55d64e"
+    },
+    "sd198_pseudocase_03236": {
+      "caseId": "sd198_pseudocase_03236",
+      "imageId": "sd198_image_03236",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "95926d44f841b7dd3f5c817170fd7350ad2b1da1288b4a7635c58f69dc04771e"
+    },
+    "sd198_pseudocase_03237": {
+      "caseId": "sd198_pseudocase_03237",
+      "imageId": "sd198_image_03237",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "2f743f382676a3c9173b96acf1e2fcd201b20ad39bb39ed153143b61d9e98ff0"
+    },
+    "sd198_pseudocase_03238": {
+      "caseId": "sd198_pseudocase_03238",
+      "imageId": "sd198_image_03238",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "7a48480f2ccaf0d87de8dfd0b48998909ea47f6a2c4dd14d1e5388e8064b837e"
+    },
+    "sd198_pseudocase_03239": {
+      "caseId": "sd198_pseudocase_03239",
+      "imageId": "sd198_image_03239",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "0edd6ca0d6d6d7afd0a6b89ba2b9c4874ba53354f511f8cc79774355b2cad4f4"
+    },
+    "sd198_pseudocase_03240": {
+      "caseId": "sd198_pseudocase_03240",
+      "imageId": "sd198_image_03240",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "b4e0bae79cf55f4a9cf4c8db9b5b2efa9a4330cbbcb502226023283211b54a85"
+    },
+    "sd198_pseudocase_03241": {
+      "caseId": "sd198_pseudocase_03241",
+      "imageId": "sd198_image_03241",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "d30c8610e7e08a0c634989494978d78d1486ac5ff2405ea69f2f3f8db7ea68bd"
+    },
+    "sd198_pseudocase_03242": {
+      "caseId": "sd198_pseudocase_03242",
+      "imageId": "sd198_image_03242",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "6a9c45b7eb98ed4d1bd754c5bfde4d1025e672fc507b5fb705b21858f5909335"
+    },
+    "sd198_pseudocase_03243": {
+      "caseId": "sd198_pseudocase_03243",
+      "imageId": "sd198_image_03243",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "eff5560b128ee3605f6ef243135f52db16f4069bc4616d9380403178ce275f27"
+    },
+    "sd198_pseudocase_03244": {
+      "caseId": "sd198_pseudocase_03244",
+      "imageId": "sd198_image_03244",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "18a31fb89478f63efdb095d215bb005d3103a74940bc28f88262d5b849eb2c6f"
+    },
+    "sd198_pseudocase_03245": {
+      "caseId": "sd198_pseudocase_03245",
+      "imageId": "sd198_image_03245",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "33865c7690f42cd098c287e29ada28dad248fef5c2cafe87b0fa3022cd337fd1"
+    },
+    "sd198_pseudocase_03246": {
+      "caseId": "sd198_pseudocase_03246",
+      "imageId": "sd198_image_03246",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "cd9178cdf0d156cf637ceff2eac46501e839a8d2d23965a6e5621b08e648ba1b"
+    },
+    "sd198_pseudocase_03247": {
+      "caseId": "sd198_pseudocase_03247",
+      "imageId": "sd198_image_03247",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "8a6aaec3d7ff74c8112228d0a479e03e33cdddfa50b45d7b166773a02980fe5c"
+    },
+    "sd198_pseudocase_03248": {
+      "caseId": "sd198_pseudocase_03248",
+      "imageId": "sd198_image_03248",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "58fc78e4fb40d459ee5e79280715d9f7e4ab9cce4ab98fc69ae968b5d2ca5abc"
+    },
+    "sd198_pseudocase_03249": {
+      "caseId": "sd198_pseudocase_03249",
+      "imageId": "sd198_image_03249",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "4221a3b6630b836e649919ab03c9b74eab424b6a086ced92391469259429fb86"
+    },
+    "sd198_pseudocase_03250": {
+      "caseId": "sd198_pseudocase_03250",
+      "imageId": "sd198_image_03250",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "91def0f63f13b0a7bb90ccfce73a3aea852ed26703e6cdc4f5194ef95c7767e4"
+    },
+    "sd198_pseudocase_03251": {
+      "caseId": "sd198_pseudocase_03251",
+      "imageId": "sd198_image_03251",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "c896bd4ebc44d33a2c10e4a020f32ef36df796ea1250952a543d09be2c602e14"
+    },
+    "sd198_pseudocase_03252": {
+      "caseId": "sd198_pseudocase_03252",
+      "imageId": "sd198_image_03252",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "a338e2b615adf79d860cd9167d4d178d02072f3fab134437aefda0ecf6136f0a"
+    },
+    "sd198_pseudocase_03253": {
+      "caseId": "sd198_pseudocase_03253",
+      "imageId": "sd198_image_03253",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "f17765af4e2d3d1239a3a89e7f74495752fa2cc5814bd0254c63b8bc1230908e"
+    },
+    "sd198_pseudocase_03254": {
+      "caseId": "sd198_pseudocase_03254",
+      "imageId": "sd198_image_03254",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "24457aeff6b21a3b680489a700678a2993a83b4bd71f32a899bc7b5e0c035bad"
+    },
+    "sd198_pseudocase_03255": {
+      "caseId": "sd198_pseudocase_03255",
+      "imageId": "sd198_image_03255",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "b30a5286b7971ee43e1791ba554fff8670ea72de7d8a896fdad33c40112dcb91"
+    },
+    "sd198_pseudocase_03256": {
+      "caseId": "sd198_pseudocase_03256",
+      "imageId": "sd198_image_03256",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "711f7d500c1866e830997e04ac210ed942ce74eb5fff15504c434d85c555326e"
+    },
+    "sd198_pseudocase_03257": {
+      "caseId": "sd198_pseudocase_03257",
+      "imageId": "sd198_image_03257",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "ff883c4c3de210e34ec9c1f7fd2493c3503dd7d2a5b21964088b8f92e5b1edb1"
+    },
+    "sd198_pseudocase_03258": {
+      "caseId": "sd198_pseudocase_03258",
+      "imageId": "sd198_image_03258",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "cfb85a844c0c789b4d0acc977f80e4228491c495668dfa21db088f8d74001d3b"
+    },
+    "sd198_pseudocase_03259": {
+      "caseId": "sd198_pseudocase_03259",
+      "imageId": "sd198_image_03259",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "314277aa6407d74aaff40e91ea629e67661921845798f8da2019f3e912493488"
+    },
+    "sd198_pseudocase_03260": {
+      "caseId": "sd198_pseudocase_03260",
+      "imageId": "sd198_image_03260",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "e9e66d780607a4ef9a6bff9b50227b8f456bea18a7f205e786cf67b367b9c084"
+    },
+    "sd198_pseudocase_03261": {
+      "caseId": "sd198_pseudocase_03261",
+      "imageId": "sd198_image_03261",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "9b9378fc856674ccf992acd48d02f7ee9d8caed2d366fa547edfe8d14ecc294c"
+    },
+    "sd198_pseudocase_03262": {
+      "caseId": "sd198_pseudocase_03262",
+      "imageId": "sd198_image_03262",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "28e6e85e41b87e50f0f277bffa8ece8c49b85b38a2c2efd3f797c7529a814b19"
+    },
+    "sd198_pseudocase_03263": {
+      "caseId": "sd198_pseudocase_03263",
+      "imageId": "sd198_image_03263",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "c47cc8e0fbec251e31778dc277ce4e7b382c2ff83716a59cb88e3cda14ec5fbd"
+    },
+    "sd198_pseudocase_03264": {
+      "caseId": "sd198_pseudocase_03264",
+      "imageId": "sd198_image_03264",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "77721b23bc235d97f4832219b81b2458d5f4397bd2d697cb22de3e4c7319c754"
+    },
+    "sd198_pseudocase_03265": {
+      "caseId": "sd198_pseudocase_03265",
+      "imageId": "sd198_image_03265",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "d771e642523f96b11b9c95a6a4334e4da8160705a40b2e3dc13172a1bdb37eb7"
+    },
+    "sd198_pseudocase_03266": {
+      "caseId": "sd198_pseudocase_03266",
+      "imageId": "sd198_image_03266",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "38781ab2a0f1ce5b74da6b57b0635aa7d35d50510404b7128bc60c34851a4bed"
+    },
+    "sd198_pseudocase_03267": {
+      "caseId": "sd198_pseudocase_03267",
+      "imageId": "sd198_image_03267",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "21377dae2295d817e7d9e5b2ac3bc6cbcc954b79ca1c5c1251fd7cfcda54b2ae"
+    },
+    "sd198_pseudocase_03268": {
+      "caseId": "sd198_pseudocase_03268",
+      "imageId": "sd198_image_03268",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "8e42c4e16bc8451607d546f55af1261578a0c1a3b6898d2973202f6fa51ff01c"
+    },
+    "sd198_pseudocase_03269": {
+      "caseId": "sd198_pseudocase_03269",
+      "imageId": "sd198_image_03269",
+      "trueLabel": "Keratosis pilaris",
+      "trueLabelIndex": 22,
+      "sha256": "5bc953dd39c903dd88ae4a038217664206caf0bbfb81c0c4d7c2337c31615ff0"
+    },
+    "sd198_pseudocase_03410": {
+      "caseId": "sd198_pseudocase_03410",
+      "imageId": "sd198_image_03410",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "c1368e3c29b0bfe4175842635c3f3799b64e464453615fcb8bdff971e001c233"
+    },
+    "sd198_pseudocase_03411": {
+      "caseId": "sd198_pseudocase_03411",
+      "imageId": "sd198_image_03411",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "e11a3df28f583f03e43c6d46d419f60b74b24fda9977cb203d0c68ef84f6d621"
+    },
+    "sd198_pseudocase_03412": {
+      "caseId": "sd198_pseudocase_03412",
+      "imageId": "sd198_image_03412",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "3f56aff7bbbe21fa99520490c39743035fe8291c55f173edd3acc21820081532"
+    },
+    "sd198_pseudocase_03413": {
+      "caseId": "sd198_pseudocase_03413",
+      "imageId": "sd198_image_03413",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "aa95a20f8fba83ea69e50bade7385be31954b2bea20c4c10bbf284cc06d794fb"
+    },
+    "sd198_pseudocase_03414": {
+      "caseId": "sd198_pseudocase_03414",
+      "imageId": "sd198_image_03414",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "c2eb355fe51dd49f6503c2497682dc61d0f597504897fc8370820c4a48314ff1"
+    },
+    "sd198_pseudocase_03415": {
+      "caseId": "sd198_pseudocase_03415",
+      "imageId": "sd198_image_03415",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "4bd1f9a0e64e1eaf8bc8250e480b1cc0814be0b51ee15e0c74c0d88acc3ac40c"
+    },
+    "sd198_pseudocase_03416": {
+      "caseId": "sd198_pseudocase_03416",
+      "imageId": "sd198_image_03416",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "75f9caf9d452e8877d14cac31a10c9f5bf5051b38b69e54e0db69bfbaf53ca75"
+    },
+    "sd198_pseudocase_03417": {
+      "caseId": "sd198_pseudocase_03417",
+      "imageId": "sd198_image_03417",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "a2e5be3328ddf3f66d8c98e608b610bba1590e78b7bcd0ad17f93860ab046b02"
+    },
+    "sd198_pseudocase_03418": {
+      "caseId": "sd198_pseudocase_03418",
+      "imageId": "sd198_image_03418",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "982d08d5398b96548cf4ce1e1ee36304c8d6eef7d70d7eab28140c57ba699d11"
+    },
+    "sd198_pseudocase_03419": {
+      "caseId": "sd198_pseudocase_03419",
+      "imageId": "sd198_image_03419",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "8dc8992de3e999e2b1939eb36ff3ecd9eb5c4723a6415ef5f8ca5a87bb26e37a"
+    },
+    "sd198_pseudocase_03420": {
+      "caseId": "sd198_pseudocase_03420",
+      "imageId": "sd198_image_03420",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "3641ebc6a80fee9e2beec4b6c4497b66367722d7dbde50059b26d57399edf236"
+    },
+    "sd198_pseudocase_03421": {
+      "caseId": "sd198_pseudocase_03421",
+      "imageId": "sd198_image_03421",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "69e0f9c385b336b2e034266b7c9906dbbc9aa2fe41fe72ae80e9a870d208d95c"
+    },
+    "sd198_pseudocase_03422": {
+      "caseId": "sd198_pseudocase_03422",
+      "imageId": "sd198_image_03422",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "7ed73d8bff9af86301f3bb5729fe12b85e9b4f003e4cc4f05b60127122822992"
+    },
+    "sd198_pseudocase_03423": {
+      "caseId": "sd198_pseudocase_03423",
+      "imageId": "sd198_image_03423",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "c9853b0ea8ed11bf9241f53b9ac0558bdce8f72d88614130cbd8646af11aad56"
+    },
+    "sd198_pseudocase_03424": {
+      "caseId": "sd198_pseudocase_03424",
+      "imageId": "sd198_image_03424",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "174614693dc358bee2868cccbc313d8d5f0b5ee0ec2021bff1b1fc511faea55a"
+    },
+    "sd198_pseudocase_03425": {
+      "caseId": "sd198_pseudocase_03425",
+      "imageId": "sd198_image_03425",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "b3900a22515155fa34155f8ad1a689d49480c1f1c77c86a5360378fe43386847"
+    },
+    "sd198_pseudocase_03426": {
+      "caseId": "sd198_pseudocase_03426",
+      "imageId": "sd198_image_03426",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "d8e022aaf971e09a1e384c8c9147b55b308e09443561f46ad479152bf326a2b8"
+    },
+    "sd198_pseudocase_03427": {
+      "caseId": "sd198_pseudocase_03427",
+      "imageId": "sd198_image_03427",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "2dfd9d17ff23e9a4033bb16fe525c90e898ea4923840376cf54eea32e2e410a1"
+    },
+    "sd198_pseudocase_03428": {
+      "caseId": "sd198_pseudocase_03428",
+      "imageId": "sd198_image_03428",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "80151b869acb8a7b67262906ec99f0166abbcead0899926cecfc1bf390e530cd"
+    },
+    "sd198_pseudocase_03429": {
+      "caseId": "sd198_pseudocase_03429",
+      "imageId": "sd198_image_03429",
+      "trueLabel": "Leukocytoclastic Vasculitis",
+      "trueLabelIndex": 16,
+      "sha256": "1c3228e4caacf20d2114e657b27e54267c0ae371e5b7368d18a77acc334ad954"
+    },
+    "sd198_pseudocase_03569": {
+      "caseId": "sd198_pseudocase_03569",
+      "imageId": "sd198_image_03569",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "bcec52009cd72810505663fe362c75d27885c490d5ad85a5fcbaf34c68d7b9d5"
+    },
+    "sd198_pseudocase_03570": {
+      "caseId": "sd198_pseudocase_03570",
+      "imageId": "sd198_image_03570",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "216768c860f72c76ecd28a4ddf3319224c56706e3da05ab2e94fe6ac1c4169f5"
+    },
+    "sd198_pseudocase_03571": {
+      "caseId": "sd198_pseudocase_03571",
+      "imageId": "sd198_image_03571",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "8cd651b6b34c655cbef1774080a0ee23ab299ded869aa1174ce1f6c0366c9386"
+    },
+    "sd198_pseudocase_03572": {
+      "caseId": "sd198_pseudocase_03572",
+      "imageId": "sd198_image_03572",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "a09405c0cd527672ee286c6775e190ffdb3618a0c009cdd03efe27c1ea70232d"
+    },
+    "sd198_pseudocase_03573": {
+      "caseId": "sd198_pseudocase_03573",
+      "imageId": "sd198_image_03573",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "fd6b8a638a990147f12738ab008867076b91dc67a9e133b17196509a39f97d27"
+    },
+    "sd198_pseudocase_03574": {
+      "caseId": "sd198_pseudocase_03574",
+      "imageId": "sd198_image_03574",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "7557ff3a4db4c1b2ac4cd69f2f431059c1f71c43e49170189c71235f1a696d0e"
+    },
+    "sd198_pseudocase_03575": {
+      "caseId": "sd198_pseudocase_03575",
+      "imageId": "sd198_image_03575",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "67de29b295977cf9bc990d98ac25fc44b3b0fd3b06c5495628b1e3f74fcc1b5b"
+    },
+    "sd198_pseudocase_03576": {
+      "caseId": "sd198_pseudocase_03576",
+      "imageId": "sd198_image_03576",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "70931ded24762a247b6b0b78aecf4d1ad55c9581c07637def5ef9c82d88e5bed"
+    },
+    "sd198_pseudocase_03577": {
+      "caseId": "sd198_pseudocase_03577",
+      "imageId": "sd198_image_03577",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "502a63c18a4ed297bae33d539f234d1905a88945e4e05c079129da2ee8da3071"
+    },
+    "sd198_pseudocase_03578": {
+      "caseId": "sd198_pseudocase_03578",
+      "imageId": "sd198_image_03578",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "811fca0c6def3cc4811cfd32edc7aed3ad627dbe0aab8d980a20eeb2f483b51a"
+    },
+    "sd198_pseudocase_03579": {
+      "caseId": "sd198_pseudocase_03579",
+      "imageId": "sd198_image_03579",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "3b8f0e2d3d6b40a7704ef029ea9325bf1e7fd1b8452df26605b66eb6d08873ab"
+    },
+    "sd198_pseudocase_03580": {
+      "caseId": "sd198_pseudocase_03580",
+      "imageId": "sd198_image_03580",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "e769888a82375448ab8abbab5d4bab463ccd156b624fe1b00a3b357f6b65919c"
+    },
+    "sd198_pseudocase_03581": {
+      "caseId": "sd198_pseudocase_03581",
+      "imageId": "sd198_image_03581",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "30e964a0657cb6c995bbf63e7e5e79ddb31a2594b2cd6bd0aa06facbe2b11bb5"
+    },
+    "sd198_pseudocase_03582": {
+      "caseId": "sd198_pseudocase_03582",
+      "imageId": "sd198_image_03582",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "ff5e611313ce1926bded5f72e1dd8256668d3b16a70d4d38f967601851cb9639"
+    },
+    "sd198_pseudocase_03583": {
+      "caseId": "sd198_pseudocase_03583",
+      "imageId": "sd198_image_03583",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "58bd16c55a5c972c353beb516f21b1d6cf3f0ae421f1b4aeb4ee3b6fef1eb6fc"
+    },
+    "sd198_pseudocase_03584": {
+      "caseId": "sd198_pseudocase_03584",
+      "imageId": "sd198_image_03584",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "9592467ebdf6e12660bf596897dc4e7002d5d794994c58d5ff3df280fd786d03"
+    },
+    "sd198_pseudocase_03585": {
+      "caseId": "sd198_pseudocase_03585",
+      "imageId": "sd198_image_03585",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "50946ad8836b9afe66ab51d02bf12c18c2634310269a0f90543e60da17f34513"
+    },
+    "sd198_pseudocase_03586": {
+      "caseId": "sd198_pseudocase_03586",
+      "imageId": "sd198_image_03586",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "95704536ab426d51a754880ade99e6cbc28902053708ab5c0c9cdd38447949f3"
+    },
+    "sd198_pseudocase_03587": {
+      "caseId": "sd198_pseudocase_03587",
+      "imageId": "sd198_image_03587",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "45c2d114a348f3ce2fbe7d59dce097d1e579fa14024abbca56f51de6a0a7e9cc"
+    },
+    "sd198_pseudocase_03588": {
+      "caseId": "sd198_pseudocase_03588",
+      "imageId": "sd198_image_03588",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "5d6be59e8a113df5991367c5fa5306fd6200f6f0c06a41270bca59c094ee7226"
+    },
+    "sd198_pseudocase_03589": {
+      "caseId": "sd198_pseudocase_03589",
+      "imageId": "sd198_image_03589",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "60595e922667f92935b70d507671c554756c54bfeca059ef0905c783c9fc85a8"
+    },
+    "sd198_pseudocase_03590": {
+      "caseId": "sd198_pseudocase_03590",
+      "imageId": "sd198_image_03590",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "a0ab047398039421af8f71287896a8748a1d067e4e53a6e8a08616210d0a3d18"
+    },
+    "sd198_pseudocase_03591": {
+      "caseId": "sd198_pseudocase_03591",
+      "imageId": "sd198_image_03591",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "b5e22bc72d9daf7e5b8087f7711a7f0a976e883f59cd4c99deb85d67f24f4945"
+    },
+    "sd198_pseudocase_03592": {
+      "caseId": "sd198_pseudocase_03592",
+      "imageId": "sd198_image_03592",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "53c1f1c06a086719d84b46b6677fbe11de2768e031953d8d7d35884401be2bb5"
+    },
+    "sd198_pseudocase_03593": {
+      "caseId": "sd198_pseudocase_03593",
+      "imageId": "sd198_image_03593",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "d94c4d719629d72d4069ef5837e8acb4e582b96b6515762db2c118d2b2a8c78e"
+    },
+    "sd198_pseudocase_03594": {
+      "caseId": "sd198_pseudocase_03594",
+      "imageId": "sd198_image_03594",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "663b445bb220d4458fef08baa5ab3318da086a215a10ee8c42e9141b1ff67af8"
+    },
+    "sd198_pseudocase_03595": {
+      "caseId": "sd198_pseudocase_03595",
+      "imageId": "sd198_image_03595",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "eb367b65c1fbf6d3cc0d2e3fe5d0459795d4e789f5d22cd1777a80d6c5b84f9b"
+    },
+    "sd198_pseudocase_03596": {
+      "caseId": "sd198_pseudocase_03596",
+      "imageId": "sd198_image_03596",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "f5d3c0ec59bf7a5eea145a79518ecf15661441e8e0e0553abe144dcab1dd582e"
+    },
+    "sd198_pseudocase_03597": {
+      "caseId": "sd198_pseudocase_03597",
+      "imageId": "sd198_image_03597",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "7fb9b5ab44692e039c1a49735c0c2d877bafeb45bc8818b283fdb8963a688361"
+    },
+    "sd198_pseudocase_03598": {
+      "caseId": "sd198_pseudocase_03598",
+      "imageId": "sd198_image_03598",
+      "trueLabel": "Lichen Simplex Chronicus",
+      "trueLabelIndex": 20,
+      "sha256": "17cf82739e705a385901fe7e252edea7035bb74450b23c1d4bf87f128839dd6c"
+    },
+    "sd198_pseudocase_04748": {
+      "caseId": "sd198_pseudocase_04748",
+      "imageId": "sd198_image_04748",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "96fb6a75f90bf6f25be5074a4a97047b66346ef8ad9628b47115a8a647fa0f44"
+    },
+    "sd198_pseudocase_04749": {
+      "caseId": "sd198_pseudocase_04749",
+      "imageId": "sd198_image_04749",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "b58bd1be2546d206870d27ed57ee2fa27aa3ae5d78786a588d761320cea99d1e"
+    },
+    "sd198_pseudocase_04750": {
+      "caseId": "sd198_pseudocase_04750",
+      "imageId": "sd198_image_04750",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "7124b667f09a45a1933af5399f3299c93eff8848cab5f3af426d3c9c0e2aecf3"
+    },
+    "sd198_pseudocase_04751": {
+      "caseId": "sd198_pseudocase_04751",
+      "imageId": "sd198_image_04751",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "bf9a116867f42a609005d2af76b8784c3ccc7939c3b9c5c8e7fd50f0b4c4b767"
+    },
+    "sd198_pseudocase_04752": {
+      "caseId": "sd198_pseudocase_04752",
+      "imageId": "sd198_image_04752",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "cb573bcfdccbf202f810807be9209c277ee1576b4d760bd9b47cd87c78d871a7"
+    },
+    "sd198_pseudocase_04753": {
+      "caseId": "sd198_pseudocase_04753",
+      "imageId": "sd198_image_04753",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "10f0b5aca849ec1df1813bcff696d7f2eb54dada333d54aacb45b508b67dfaa3"
+    },
+    "sd198_pseudocase_04754": {
+      "caseId": "sd198_pseudocase_04754",
+      "imageId": "sd198_image_04754",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "30c5e7d86573d71a8967b883f67f2bc5c04896dbb0eae6b89d85976fea444c73"
+    },
+    "sd198_pseudocase_04755": {
+      "caseId": "sd198_pseudocase_04755",
+      "imageId": "sd198_image_04755",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "8b7659b628025a284786c37093ed68921f61845b8f3de606a6758ef2f292d797"
+    },
+    "sd198_pseudocase_04756": {
+      "caseId": "sd198_pseudocase_04756",
+      "imageId": "sd198_image_04756",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "de12b22a42d2a862c0ae03c72a5e13b7ddd13719762cd552bc6476d4a1077b67"
+    },
+    "sd198_pseudocase_04757": {
+      "caseId": "sd198_pseudocase_04757",
+      "imageId": "sd198_image_04757",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "1d69dba3877b676dc628958f1cb6a46d3452615edd20e0276f2cdbe647578ded"
+    },
+    "sd198_pseudocase_04758": {
+      "caseId": "sd198_pseudocase_04758",
+      "imageId": "sd198_image_04758",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "9af0cf4eff6c9325b6b9b4eca7ed374b9ef47dc6020f6f80b08f67f37008c988"
+    },
+    "sd198_pseudocase_04759": {
+      "caseId": "sd198_pseudocase_04759",
+      "imageId": "sd198_image_04759",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "f07adefd6e0034c5cc8f8916453db5606b90a3c11978c9032e58b847694203fd"
+    },
+    "sd198_pseudocase_04760": {
+      "caseId": "sd198_pseudocase_04760",
+      "imageId": "sd198_image_04760",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "1cf475bedc9cfb7908cb085887f197a634bb1577b54fd124bf589aa182fda75f"
+    },
+    "sd198_pseudocase_04761": {
+      "caseId": "sd198_pseudocase_04761",
+      "imageId": "sd198_image_04761",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "91abdf17aa8015a3ce7232b8267ad96600f872f7cc04a170dcbcf703f25642bf"
+    },
+    "sd198_pseudocase_04762": {
+      "caseId": "sd198_pseudocase_04762",
+      "imageId": "sd198_image_04762",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "5d57f4fab0a48a9c1a18285f9d286f99b9498bc43768652e57a9efd229ed789a"
+    },
+    "sd198_pseudocase_04763": {
+      "caseId": "sd198_pseudocase_04763",
+      "imageId": "sd198_image_04763",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "1138a9c2843c4e464bc6bab3d62828e4c6c1b3e47e9a687196fc91230407290c"
+    },
+    "sd198_pseudocase_04764": {
+      "caseId": "sd198_pseudocase_04764",
+      "imageId": "sd198_image_04764",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "c6bb416b519edbc9742ba5e8d1cd42f9b02be563964c7819fd3312f4db5039ef"
+    },
+    "sd198_pseudocase_04765": {
+      "caseId": "sd198_pseudocase_04765",
+      "imageId": "sd198_image_04765",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "920f355a721154e079600fb7ac9ed758fc7f95323ff2779c7915212e29e97f7e"
+    },
+    "sd198_pseudocase_04766": {
+      "caseId": "sd198_pseudocase_04766",
+      "imageId": "sd198_image_04766",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "a75bbe79ef08ca2ed3cf66458d9f2470a421084c64b9a833ae0e8ff1fb00a5a9"
+    },
+    "sd198_pseudocase_04767": {
+      "caseId": "sd198_pseudocase_04767",
+      "imageId": "sd198_image_04767",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "5c580f3dfb24a408486e98ce80adfe99798edecf559f06b91421fa495a770dcc"
+    },
+    "sd198_pseudocase_04768": {
+      "caseId": "sd198_pseudocase_04768",
+      "imageId": "sd198_image_04768",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "6bb437316deb98c57ba7b60f55eed5e80b10b7f33aec1787068d0d35681d0cf8"
+    },
+    "sd198_pseudocase_04769": {
+      "caseId": "sd198_pseudocase_04769",
+      "imageId": "sd198_image_04769",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "c0023da0c191cf34b016907cda6752e0e90782555f15f1f0dbd3a6cca81333f9"
+    },
+    "sd198_pseudocase_04770": {
+      "caseId": "sd198_pseudocase_04770",
+      "imageId": "sd198_image_04770",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "c7c65f106129022f3da349c2d8565e839669c08ca5bf2e26deee01e92382008a"
+    },
+    "sd198_pseudocase_04771": {
+      "caseId": "sd198_pseudocase_04771",
+      "imageId": "sd198_image_04771",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "0fe63a0f5152dc4bb5c337b3ea077ac805f3f6e0f39ed2b6a529ab49c4c42764"
+    },
+    "sd198_pseudocase_04772": {
+      "caseId": "sd198_pseudocase_04772",
+      "imageId": "sd198_image_04772",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "23e30e12215992b467a10e54335dbccbd9817c14777d2b07f25917e8f067d0a8"
+    },
+    "sd198_pseudocase_04773": {
+      "caseId": "sd198_pseudocase_04773",
+      "imageId": "sd198_image_04773",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "814187c3212299bd27b140bd5b4607c75cf7b048d022c3293981f33530d2d165"
+    },
+    "sd198_pseudocase_04774": {
+      "caseId": "sd198_pseudocase_04774",
+      "imageId": "sd198_image_04774",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "b573e9bce1fa0378d08e58e486d95a50144022c82d4e93daf90ff37e387a531a"
+    },
+    "sd198_pseudocase_04775": {
+      "caseId": "sd198_pseudocase_04775",
+      "imageId": "sd198_image_04775",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "e553fecec705f4acb143c82d8f5b508a1c935b82e15daab404e9c0f90491b00e"
+    },
+    "sd198_pseudocase_04776": {
+      "caseId": "sd198_pseudocase_04776",
+      "imageId": "sd198_image_04776",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "d68ba2722cd797ee43868036fde6885469b941b705407d006d8c29c27615fb6d"
+    },
+    "sd198_pseudocase_04777": {
+      "caseId": "sd198_pseudocase_04777",
+      "imageId": "sd198_image_04777",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "b4841e52a3605e97665754026b7b40512ee4686331b1f68e23ff076b872cc778"
+    },
+    "sd198_pseudocase_04778": {
+      "caseId": "sd198_pseudocase_04778",
+      "imageId": "sd198_image_04778",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "8788782e1bb3c0c042847ff2491ac97c47f2e606d57cb1c3b2a87baf934fe207"
+    },
+    "sd198_pseudocase_04779": {
+      "caseId": "sd198_pseudocase_04779",
+      "imageId": "sd198_image_04779",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "ff9c16fe44a43b54150e35caf1dd7c743893107ba6ef8fd452d7a1380c4d3422"
+    },
+    "sd198_pseudocase_04780": {
+      "caseId": "sd198_pseudocase_04780",
+      "imageId": "sd198_image_04780",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "dcaf1f738c57da6f515686727d1357ede849e1bdf617dbd9078baa2296480a60"
+    },
+    "sd198_pseudocase_04781": {
+      "caseId": "sd198_pseudocase_04781",
+      "imageId": "sd198_image_04781",
+      "trueLabel": "Pityriasis rosea",
+      "trueLabelIndex": 18,
+      "sha256": "7d023dd0ac9f9f2c1d582e343b6a2ec782df9d9516cf37576e57466a8f259796"
+    },
+    "sd198_pseudocase_04915": {
+      "caseId": "sd198_pseudocase_04915",
+      "imageId": "sd198_image_04915",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "767f86d6131b7f72d05840a899bd68ae65b768976a925f15ff518b4fa440c79b"
+    },
+    "sd198_pseudocase_04916": {
+      "caseId": "sd198_pseudocase_04916",
+      "imageId": "sd198_image_04916",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "c783ccac643d234050e03cd3a9fe4853872254613b4477c74a68a6f4c509d10e"
+    },
+    "sd198_pseudocase_04917": {
+      "caseId": "sd198_pseudocase_04917",
+      "imageId": "sd198_image_04917",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "e76bcba3eedf76a4c54a8a02c7a93f4d3d925ee9e87cb2cc9fa70783b59881e0"
+    },
+    "sd198_pseudocase_04918": {
+      "caseId": "sd198_pseudocase_04918",
+      "imageId": "sd198_image_04918",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "69c0d12039957f8c14ba36cd421530069b6ab14d63fe79ee8741a542cd47867d"
+    },
+    "sd198_pseudocase_04919": {
+      "caseId": "sd198_pseudocase_04919",
+      "imageId": "sd198_image_04919",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "e5945a78b572cad232fd723a3c103c7ab361c2b165606a26e8162986df84ad9d"
+    },
+    "sd198_pseudocase_04920": {
+      "caseId": "sd198_pseudocase_04920",
+      "imageId": "sd198_image_04920",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "554af3df11a2201c98c0b8f8b0d3c5bf3f60820f8a08dba5bbffe20ca6dce263"
+    },
+    "sd198_pseudocase_04921": {
+      "caseId": "sd198_pseudocase_04921",
+      "imageId": "sd198_image_04921",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "fa145c97a09962774f54b8ca923792b2be03ea77ee2057982d19871e94c6a5e6"
+    },
+    "sd198_pseudocase_04922": {
+      "caseId": "sd198_pseudocase_04922",
+      "imageId": "sd198_image_04922",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "6a943dce59ecfa4ad18f990fefb95d9199cc48116b163a0b87bba9f9629284d8"
+    },
+    "sd198_pseudocase_04923": {
+      "caseId": "sd198_pseudocase_04923",
+      "imageId": "sd198_image_04923",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "b65dfcb25a56d849b6e4d83b23b25d921d10a223ce3158ef1310b0ff0a3eef36"
+    },
+    "sd198_pseudocase_04924": {
+      "caseId": "sd198_pseudocase_04924",
+      "imageId": "sd198_image_04924",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "b6d4bd6110d33fcbaa42ef89fe96bc83822c6450bdac907c3360fca4b56eb353"
+    },
+    "sd198_pseudocase_04925": {
+      "caseId": "sd198_pseudocase_04925",
+      "imageId": "sd198_image_04925",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "aac46247542caffdff47efa47b8981d2a7a4ce6e1a3e63a01414f64da34b742f"
+    },
+    "sd198_pseudocase_04926": {
+      "caseId": "sd198_pseudocase_04926",
+      "imageId": "sd198_image_04926",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "16da6a990e3f86ea62f218d9f570e8be57622c59645b8cdfab09ae087857188a"
+    },
+    "sd198_pseudocase_04927": {
+      "caseId": "sd198_pseudocase_04927",
+      "imageId": "sd198_image_04927",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "00d7e8e35f441861e749ce0e8f34c20bffcf8f7e011e31b05a296854ca991947"
+    },
+    "sd198_pseudocase_04928": {
+      "caseId": "sd198_pseudocase_04928",
+      "imageId": "sd198_image_04928",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "c5c6531f5eb770124fcaf422780ee2fc024b6d374198c858934fe06d5d8a6854"
+    },
+    "sd198_pseudocase_04929": {
+      "caseId": "sd198_pseudocase_04929",
+      "imageId": "sd198_image_04929",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "3ae965214bec30b081b215782fe5083b7d744fa5426673add89a9026089ada1a"
+    },
+    "sd198_pseudocase_04930": {
+      "caseId": "sd198_pseudocase_04930",
+      "imageId": "sd198_image_04930",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "8ff9c0a64ef1b63544836658a82103843bc443952d8cd4d6fc903ff59f309651"
+    },
+    "sd198_pseudocase_04931": {
+      "caseId": "sd198_pseudocase_04931",
+      "imageId": "sd198_image_04931",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "5a5945a63079dc724145637b745da91c2bc0a5f36890ed31e6def6d2651e1398"
+    },
+    "sd198_pseudocase_04932": {
+      "caseId": "sd198_pseudocase_04932",
+      "imageId": "sd198_image_04932",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "008adcf492a7b2c112e83026450c3061b2254ae0872443bf8945e8fb7209a1d7"
+    },
+    "sd198_pseudocase_04933": {
+      "caseId": "sd198_pseudocase_04933",
+      "imageId": "sd198_image_04933",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "a1d6865f8c7997f989d7f4b61c0cdb0fbdf439cd7c123862685ea953099b64ae"
+    },
+    "sd198_pseudocase_04934": {
+      "caseId": "sd198_pseudocase_04934",
+      "imageId": "sd198_image_04934",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "fb9a0ad8b3026e13679b174d5ed369be8eba9f890cacb09777f3dac720001b34"
+    },
+    "sd198_pseudocase_04935": {
+      "caseId": "sd198_pseudocase_04935",
+      "imageId": "sd198_image_04935",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "0535e7d5e119b4aa71ddd2d427d3fbe20ab0ab662331258c52e0d8609c9cc5e3"
+    },
+    "sd198_pseudocase_04936": {
+      "caseId": "sd198_pseudocase_04936",
+      "imageId": "sd198_image_04936",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "d1d836c371907b79e1b02aa9be38ae9e82d73f07c664554a36c3c7e949090b3d"
+    },
+    "sd198_pseudocase_04937": {
+      "caseId": "sd198_pseudocase_04937",
+      "imageId": "sd198_image_04937",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "67c3312de99f0ad548fa9f1fde92ad714436d5e07ac6bf3aca8d56c0baaa740d"
+    },
+    "sd198_pseudocase_04938": {
+      "caseId": "sd198_pseudocase_04938",
+      "imageId": "sd198_image_04938",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "a4c30661042cb6ab170eead15c2a35e7c4454bd5a2420c8f08661890b9876b06"
+    },
+    "sd198_pseudocase_04939": {
+      "caseId": "sd198_pseudocase_04939",
+      "imageId": "sd198_image_04939",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "e3a0cd78253d06d93b98069b83a3b89b12bf03de7a7ed5c5e5803a490f39c032"
+    },
+    "sd198_pseudocase_04940": {
+      "caseId": "sd198_pseudocase_04940",
+      "imageId": "sd198_image_04940",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "07fec842e653b592d3443b93889e81dbaf58b846aca914697af4323238a18208"
+    },
+    "sd198_pseudocase_04941": {
+      "caseId": "sd198_pseudocase_04941",
+      "imageId": "sd198_image_04941",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "0f0ae49197212a94eb05df0938ecd107d715e5d193bdf40dc66252c36a189da6"
+    },
+    "sd198_pseudocase_04942": {
+      "caseId": "sd198_pseudocase_04942",
+      "imageId": "sd198_image_04942",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "acd43e3533b0422fc5e2a9ab62cd048dec4469b22dc8bf31e2c2c93921a36d76"
+    },
+    "sd198_pseudocase_04943": {
+      "caseId": "sd198_pseudocase_04943",
+      "imageId": "sd198_image_04943",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "e01dd67a56ea415dcb878ba794891a99fe387daa98550d6266932dddb52886c7"
+    },
+    "sd198_pseudocase_04944": {
+      "caseId": "sd198_pseudocase_04944",
+      "imageId": "sd198_image_04944",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "fbe59ccdb846461e8322c9c65ed4f5470687087a9eae0a05fe72c525a9564050"
+    },
+    "sd198_pseudocase_04945": {
+      "caseId": "sd198_pseudocase_04945",
+      "imageId": "sd198_image_04945",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "e1de35192f29267f393c6cbb7fac3622d110980a20deab560be987e3e02ace9b"
+    },
+    "sd198_pseudocase_04946": {
+      "caseId": "sd198_pseudocase_04946",
+      "imageId": "sd198_image_04946",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "b6075ff8e69420ff3ab22ebc96193eada43c54234a953d6524797ab78950416e"
+    },
+    "sd198_pseudocase_04947": {
+      "caseId": "sd198_pseudocase_04947",
+      "imageId": "sd198_image_04947",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "09ed6ff59feb6f906f1dff0095ca0eddc4b49cfc7b680acad93b11162a1185d8"
+    },
+    "sd198_pseudocase_04948": {
+      "caseId": "sd198_pseudocase_04948",
+      "imageId": "sd198_image_04948",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "e85f9f31ca22a8e88e74a4ccd800cdfca37017cca2391fa9d73fc2a6471e0739"
+    },
+    "sd198_pseudocase_04949": {
+      "caseId": "sd198_pseudocase_04949",
+      "imageId": "sd198_image_04949",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "da2167fd8f80b919e680ec23da7613ada6316e7bd73eebad6dad6663441d4dc1"
+    },
+    "sd198_pseudocase_04950": {
+      "caseId": "sd198_pseudocase_04950",
+      "imageId": "sd198_image_04950",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "197f74d6152acd467069f4b7c44709524fc243a7c6326251978856c8548852b6"
+    },
+    "sd198_pseudocase_04951": {
+      "caseId": "sd198_pseudocase_04951",
+      "imageId": "sd198_image_04951",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "41e36ee903cc93dd82c7785610a7ebecf74249866c956e44256a993a1a96a587"
+    },
+    "sd198_pseudocase_04952": {
+      "caseId": "sd198_pseudocase_04952",
+      "imageId": "sd198_image_04952",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "bf140a1e48d1a3958975937aaae777c31165951a2c5e09d283e5e36b4e2902ce"
+    },
+    "sd198_pseudocase_04953": {
+      "caseId": "sd198_pseudocase_04953",
+      "imageId": "sd198_image_04953",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "952eed1b8b52f48f79bc38844a946f1715a8c78a71f78af69ce1f321558fab31"
+    },
+    "sd198_pseudocase_04954": {
+      "caseId": "sd198_pseudocase_04954",
+      "imageId": "sd198_image_04954",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "aa0254da0853278068e0a8ba8dae15d97bd08c3b8cd510bb89566dcede28aa10"
+    },
+    "sd198_pseudocase_04955": {
+      "caseId": "sd198_pseudocase_04955",
+      "imageId": "sd198_image_04955",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "f9475fccdc1fc34c43827b8937bb5cd1cb54941ab1b428c81e4636c9443fa8a3"
+    },
+    "sd198_pseudocase_04956": {
+      "caseId": "sd198_pseudocase_04956",
+      "imageId": "sd198_image_04956",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "ca7ce00b7d0bb33fd1c5dace07cfb34136fdc3f9c749ace94e6a38edb6f36980"
+    },
+    "sd198_pseudocase_04957": {
+      "caseId": "sd198_pseudocase_04957",
+      "imageId": "sd198_image_04957",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "d0a2abe7d99a2466e7aa592814b4128d1f19a3d789c98102681ce7c2634ad163"
+    },
+    "sd198_pseudocase_04958": {
+      "caseId": "sd198_pseudocase_04958",
+      "imageId": "sd198_image_04958",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "3131ec5ed1aa840bf909094b75f85cf495c8b82d1978b7da661e7177610732b0"
+    },
+    "sd198_pseudocase_04959": {
+      "caseId": "sd198_pseudocase_04959",
+      "imageId": "sd198_image_04959",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "ca30d55f6973ca74cd06706c1dbcab8e1863b3af8d54f877e83b745e36eb48d0"
+    },
+    "sd198_pseudocase_04960": {
+      "caseId": "sd198_pseudocase_04960",
+      "imageId": "sd198_image_04960",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "e01399db1e2ec5de174b720a1373d6b98df8b630903c523e1c0039223cd724e2"
+    },
+    "sd198_pseudocase_04961": {
+      "caseId": "sd198_pseudocase_04961",
+      "imageId": "sd198_image_04961",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "ea02c05dbef9d801dcdcf368bba01976282c4c61b3a732c6f2ef17d455756ea6"
+    },
+    "sd198_pseudocase_04962": {
+      "caseId": "sd198_pseudocase_04962",
+      "imageId": "sd198_image_04962",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "ad752e32a52db8915a4a84c2f3fde3701516651a94364832a55febd4ee8a6cc7"
+    },
+    "sd198_pseudocase_04963": {
+      "caseId": "sd198_pseudocase_04963",
+      "imageId": "sd198_image_04963",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "1b56ff6de7e9d6bf366782082bac3482b40e573d4f4f6f5f5cf29744ac80e635"
+    },
+    "sd198_pseudocase_04964": {
+      "caseId": "sd198_pseudocase_04964",
+      "imageId": "sd198_image_04964",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "2d0417ee14ca4e7642b989e2d9b59d8e3f976c8a3375142b30762273322b04b1"
+    },
+    "sd198_pseudocase_04965": {
+      "caseId": "sd198_pseudocase_04965",
+      "imageId": "sd198_image_04965",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "554064d644ad17005682c2f815a7b6866af6f79e425dd69ac599411267be0dca"
+    },
+    "sd198_pseudocase_04966": {
+      "caseId": "sd198_pseudocase_04966",
+      "imageId": "sd198_image_04966",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "d2d731652a5fb9e6945265183b536d73cfa5ab696f5921ff306d4f686c025c10"
+    },
+    "sd198_pseudocase_04967": {
+      "caseId": "sd198_pseudocase_04967",
+      "imageId": "sd198_image_04967",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "78f5f10d4263b6e064bbdba389fcebb83242accd211b1bf21f0c15f98ec2756a"
+    },
+    "sd198_pseudocase_04968": {
+      "caseId": "sd198_pseudocase_04968",
+      "imageId": "sd198_image_04968",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "77b83fcc2e73330516b45b3d5d12dd9b2226d1a24befad9e4ad1f187683e3129"
+    },
+    "sd198_pseudocase_04969": {
+      "caseId": "sd198_pseudocase_04969",
+      "imageId": "sd198_image_04969",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "8a3141221297aafcd6bf5574418e424afb209d6bbc3967fcf90706859aa9d097"
+    },
+    "sd198_pseudocase_04970": {
+      "caseId": "sd198_pseudocase_04970",
+      "imageId": "sd198_image_04970",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "e31d4b0e8bcc2be8351b9c33d362e1f94c530819a7b63df0c7bb73571f93e8b3"
+    },
+    "sd198_pseudocase_04971": {
+      "caseId": "sd198_pseudocase_04971",
+      "imageId": "sd198_image_04971",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "676fd22167be436a2e19039bcb26a3a476a22471fd826c73d7ad3669ef869be0"
+    },
+    "sd198_pseudocase_04972": {
+      "caseId": "sd198_pseudocase_04972",
+      "imageId": "sd198_image_04972",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "09d21eff2b15c91fd1fab9e4b12ad90798cd191a7289231166a861165a1afb6d"
+    },
+    "sd198_pseudocase_04973": {
+      "caseId": "sd198_pseudocase_04973",
+      "imageId": "sd198_image_04973",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "b1b074ba3ccb84bc9531e1ae2db8df9eb3edfc6429ad34dcac6e3ca2266ad6cd"
+    },
+    "sd198_pseudocase_04974": {
+      "caseId": "sd198_pseudocase_04974",
+      "imageId": "sd198_image_04974",
+      "trueLabel": "Psoriasis",
+      "trueLabelIndex": 4,
+      "sha256": "480da028e5387a858886f24c5021f93ff905dc07fd3986617527e9aabcabaca1"
+    },
+    "sd198_pseudocase_05646": {
+      "caseId": "sd198_pseudocase_05646",
+      "imageId": "sd198_image_05646",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "3fa2f438a0e4ab62575799ca3b011847446b50ef3fab025217326e2bd898f743"
+    },
+    "sd198_pseudocase_05647": {
+      "caseId": "sd198_pseudocase_05647",
+      "imageId": "sd198_image_05647",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "0c243d8e5e89e545e422af6419d2d8ce6c446ef2eebb87a562d9c829be6aa04f"
+    },
+    "sd198_pseudocase_05648": {
+      "caseId": "sd198_pseudocase_05648",
+      "imageId": "sd198_image_05648",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "dfcad8c286e05d81c217fe45e5861a25f772b35c522b799692b236cd40406032"
+    },
+    "sd198_pseudocase_05649": {
+      "caseId": "sd198_pseudocase_05649",
+      "imageId": "sd198_image_05649",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "cf8bd8ff8a6f1905ad1cfb87d96de99136417878b716674eb98252cacac3dd2c"
+    },
+    "sd198_pseudocase_05650": {
+      "caseId": "sd198_pseudocase_05650",
+      "imageId": "sd198_image_05650",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "6cecd1b96ad59ecff3c6844a390932e2f465cd44bb51ed0f9a5870f9838259e7"
+    },
+    "sd198_pseudocase_05651": {
+      "caseId": "sd198_pseudocase_05651",
+      "imageId": "sd198_image_05651",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "7c54f278223751369fb67a6e23edd27a1c1d27f4eb9f677153e358df65692010"
+    },
+    "sd198_pseudocase_05652": {
+      "caseId": "sd198_pseudocase_05652",
+      "imageId": "sd198_image_05652",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "4f44ba7994cf900c49637247d36791e829cb063f19f38bb5c92114caa304df5f"
+    },
+    "sd198_pseudocase_05653": {
+      "caseId": "sd198_pseudocase_05653",
+      "imageId": "sd198_image_05653",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "18b4331359a2c39f9e8fdda2610bb945840465e38434b17d637ae25bec8bff85"
+    },
+    "sd198_pseudocase_05654": {
+      "caseId": "sd198_pseudocase_05654",
+      "imageId": "sd198_image_05654",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "7d4eb0603571e330e275dfdf431ae1f31cf03ddaeb4db7cd1b421984bc5a2fe4"
+    },
+    "sd198_pseudocase_05655": {
+      "caseId": "sd198_pseudocase_05655",
+      "imageId": "sd198_image_05655",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "28259f814fb2871deb95d3725416c416e6c8e7c27f9fce9bb3b9ac8b247c7268"
+    },
+    "sd198_pseudocase_05656": {
+      "caseId": "sd198_pseudocase_05656",
+      "imageId": "sd198_image_05656",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "341e076743ebf918f773899e58a8fc6994a6303fcad0f3902da356a62fde8f23"
+    },
+    "sd198_pseudocase_05657": {
+      "caseId": "sd198_pseudocase_05657",
+      "imageId": "sd198_image_05657",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "c07e4ebca46ace1102f35d42f5bd12dce3c382ec054823cf5d4a340752b04cdb"
+    },
+    "sd198_pseudocase_05658": {
+      "caseId": "sd198_pseudocase_05658",
+      "imageId": "sd198_image_05658",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "084844f2188be3267c1efacf0e5360469061e91007f2c6a70bbbfd648eb0156b"
+    },
+    "sd198_pseudocase_05659": {
+      "caseId": "sd198_pseudocase_05659",
+      "imageId": "sd198_image_05659",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "09356b9f6ca64ea378d5c2cb2af52e2e788e301863889c8d857b4fd7d6975ec0"
+    },
+    "sd198_pseudocase_05660": {
+      "caseId": "sd198_pseudocase_05660",
+      "imageId": "sd198_image_05660",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "b67dcd27bfc9e2c246011a86a6dba232fab4534a2e42a8870ff92ba797e6bbd1"
+    },
+    "sd198_pseudocase_05661": {
+      "caseId": "sd198_pseudocase_05661",
+      "imageId": "sd198_image_05661",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "931d039926d42ff1fed6fe7c96995df627c6a51a6ef30ee34dcb7c678d8692a8"
+    },
+    "sd198_pseudocase_05662": {
+      "caseId": "sd198_pseudocase_05662",
+      "imageId": "sd198_image_05662",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "754ed7be43287a3d0ca9bae45aeb47c51facc64bd1186720a2cff14cc65f6942"
+    },
+    "sd198_pseudocase_05663": {
+      "caseId": "sd198_pseudocase_05663",
+      "imageId": "sd198_image_05663",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "9db20d3fd17e3c6670e9e1cc6b4468a7cfff0440dc6d6f8b6fe9af8b7d312ade"
+    },
+    "sd198_pseudocase_05664": {
+      "caseId": "sd198_pseudocase_05664",
+      "imageId": "sd198_image_05664",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "ab7dbaa2eaad6fc61d566364cf85aa63a365e86e3bf1ed0eb024a2e5d3b1aa94"
+    },
+    "sd198_pseudocase_05665": {
+      "caseId": "sd198_pseudocase_05665",
+      "imageId": "sd198_image_05665",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "8a65474b79dadf6f4ba5952bd0fe2534fd8d44b3d19e307944b6b13680ac87f0"
+    },
+    "sd198_pseudocase_05666": {
+      "caseId": "sd198_pseudocase_05666",
+      "imageId": "sd198_image_05666",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "14b76b4352a7966d06415a58d75222cc6bf4b9df61c02b1634b8ddf2ea2ecfe8"
+    },
+    "sd198_pseudocase_05667": {
+      "caseId": "sd198_pseudocase_05667",
+      "imageId": "sd198_image_05667",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "3bd43dcd8e60781371926f507689ef98029deabb4331b8c46ed4c453940e4da4"
+    },
+    "sd198_pseudocase_05668": {
+      "caseId": "sd198_pseudocase_05668",
+      "imageId": "sd198_image_05668",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "962fce8963f3e7baf10ffda47b4be2bcb042aac6221dc3d44249b6f995a8dc03"
+    },
+    "sd198_pseudocase_05669": {
+      "caseId": "sd198_pseudocase_05669",
+      "imageId": "sd198_image_05669",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "796603839207fb8e4a5a45ae1e68cb38450963ce04354d7fdf4639acabf0dc6e"
+    },
+    "sd198_pseudocase_05670": {
+      "caseId": "sd198_pseudocase_05670",
+      "imageId": "sd198_image_05670",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "c50c86e09dcb012383bdda021ec4547b191172200fb2cecb3f5434f9dade4688"
+    },
+    "sd198_pseudocase_05671": {
+      "caseId": "sd198_pseudocase_05671",
+      "imageId": "sd198_image_05671",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "987b26e765ca79225ab69b4a50c854cb8cbd7a8f74af4ee4ecc77c35fdc3f09c"
+    },
+    "sd198_pseudocase_05672": {
+      "caseId": "sd198_pseudocase_05672",
+      "imageId": "sd198_image_05672",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "3ecac821e3e32869dc8c43f680f3cb1e1988cec4c0bde379578e183c108af14f"
+    },
+    "sd198_pseudocase_05673": {
+      "caseId": "sd198_pseudocase_05673",
+      "imageId": "sd198_image_05673",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "1db17c7df183742ab7bbb214dd9216f09dbb43404bc51f41a81a6b9f2cf70a67"
+    },
+    "sd198_pseudocase_05674": {
+      "caseId": "sd198_pseudocase_05674",
+      "imageId": "sd198_image_05674",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "1304b85ed57bd535e18eebda5ce5ed76ed71a34860a49f9621d7e3c0cf4d59df"
+    },
+    "sd198_pseudocase_05675": {
+      "caseId": "sd198_pseudocase_05675",
+      "imageId": "sd198_image_05675",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "c2475b7e094df761109371e827130aac7431dd09ad1e6308ed1558890f1d73ae"
+    },
+    "sd198_pseudocase_05676": {
+      "caseId": "sd198_pseudocase_05676",
+      "imageId": "sd198_image_05676",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "a47313a479fbe74a2c5376e715f490c7467e791e821722c3160621d9f2e8206c"
+    },
+    "sd198_pseudocase_05677": {
+      "caseId": "sd198_pseudocase_05677",
+      "imageId": "sd198_image_05677",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "13bd717180e81d8ddd5936600115b0508908597d0f957ecf148ac041bde1bc8d"
+    },
+    "sd198_pseudocase_05678": {
+      "caseId": "sd198_pseudocase_05678",
+      "imageId": "sd198_image_05678",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "e3e4c6ca3ed0e3cb22ab9c263ee29d48f9c96c626ce1e2978939c67d63649f8a"
+    },
+    "sd198_pseudocase_05679": {
+      "caseId": "sd198_pseudocase_05679",
+      "imageId": "sd198_image_05679",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "8e84b5e289d19881c8669d0492f170266b9cf90a9486307be9c756d16624de00"
+    },
+    "sd198_pseudocase_05680": {
+      "caseId": "sd198_pseudocase_05680",
+      "imageId": "sd198_image_05680",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "341c39fed92e8601c6c5f0384e9f342c38a00a4c4d17538d31c69469ec3d807f"
+    },
+    "sd198_pseudocase_05681": {
+      "caseId": "sd198_pseudocase_05681",
+      "imageId": "sd198_image_05681",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "6f0da88ebf31853ba69d904c7a8f2e2d909a8e8e5ab00191a3c15b8afb2bd269"
+    },
+    "sd198_pseudocase_05682": {
+      "caseId": "sd198_pseudocase_05682",
+      "imageId": "sd198_image_05682",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "949d1360d94818316d60908bdfce3c99df1b6f4c03b1e2c17673106e2be7a437"
+    },
+    "sd198_pseudocase_05683": {
+      "caseId": "sd198_pseudocase_05683",
+      "imageId": "sd198_image_05683",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "8b34f06ee51b023b9ffe1d537bb8adfe5240e71e009e76b36883b41dfcb13285"
+    },
+    "sd198_pseudocase_05684": {
+      "caseId": "sd198_pseudocase_05684",
+      "imageId": "sd198_image_05684",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "cdcf2648508a3ca9dce5393861fc82418413e4a1be2a96368985045dc195b006"
+    },
+    "sd198_pseudocase_05685": {
+      "caseId": "sd198_pseudocase_05685",
+      "imageId": "sd198_image_05685",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "96bf1b1c3ef2eae3aa16f0db264f5d85c086cbb41481e773568ac389572e3817"
+    },
+    "sd198_pseudocase_05686": {
+      "caseId": "sd198_pseudocase_05686",
+      "imageId": "sd198_image_05686",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "a056b085a04f0996df1c1204cfde17135b1ab4c0732fbe5528ed09755ca12fec"
+    },
+    "sd198_pseudocase_05687": {
+      "caseId": "sd198_pseudocase_05687",
+      "imageId": "sd198_image_05687",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "4b1b89aa2a0d11acb90e3f277501c5e97c699a89be86fd7ff344c2db33ef6629"
+    },
+    "sd198_pseudocase_05688": {
+      "caseId": "sd198_pseudocase_05688",
+      "imageId": "sd198_image_05688",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "58ad4b11b1ff3a92df0ebc05550497d888d9563a3acc10af7c0f429e087ddf35"
+    },
+    "sd198_pseudocase_05689": {
+      "caseId": "sd198_pseudocase_05689",
+      "imageId": "sd198_image_05689",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "b22c94704d2125c3f0af032594a7db3ca26001420319e83f89509cdaa616109f"
+    },
+    "sd198_pseudocase_05690": {
+      "caseId": "sd198_pseudocase_05690",
+      "imageId": "sd198_image_05690",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "ae12bd939678a1ec45e1456e0f5db0f424daddb2b0cb2a950eb368425ba76822"
+    },
+    "sd198_pseudocase_05691": {
+      "caseId": "sd198_pseudocase_05691",
+      "imageId": "sd198_image_05691",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "b96212e6c8111c7c291c82f7874d596f459c501ee753fdbd251f810f20d18807"
+    },
+    "sd198_pseudocase_05692": {
+      "caseId": "sd198_pseudocase_05692",
+      "imageId": "sd198_image_05692",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "193fc0768ea82c96c902951317d2e7e68cb31f0decb2d45f24599d5466255a54"
+    },
+    "sd198_pseudocase_05693": {
+      "caseId": "sd198_pseudocase_05693",
+      "imageId": "sd198_image_05693",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "71fe5fd44aca82e0a315c25b932d6937394b726ea6f136277b7f65c5db8b7e66"
+    },
+    "sd198_pseudocase_05694": {
+      "caseId": "sd198_pseudocase_05694",
+      "imageId": "sd198_image_05694",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "e550165d99e81113fe824daad46acbebfb2588a9b7ff270dfa84c8fbc60eb7e0"
+    },
+    "sd198_pseudocase_05695": {
+      "caseId": "sd198_pseudocase_05695",
+      "imageId": "sd198_image_05695",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "076fcfab5c759875ba13d07174b92b1ac13d4b6b2ab96b51f37777c9551e8e51"
+    },
+    "sd198_pseudocase_05696": {
+      "caseId": "sd198_pseudocase_05696",
+      "imageId": "sd198_image_05696",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "96f173f79e6fb1fc4833c9643f649c541dee72fcb251d9a2e9a151cdfb098734"
+    },
+    "sd198_pseudocase_05697": {
+      "caseId": "sd198_pseudocase_05697",
+      "imageId": "sd198_image_05697",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "3b7a1d0b402eb221204128f70ae3552ea9873ad2d31580d3761573e7eaaa560c"
+    },
+    "sd198_pseudocase_05698": {
+      "caseId": "sd198_pseudocase_05698",
+      "imageId": "sd198_image_05698",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "411e90936b1f031c2f4460e4d3835def8ae367e021f6c608a987857305570ec4"
+    },
+    "sd198_pseudocase_05699": {
+      "caseId": "sd198_pseudocase_05699",
+      "imageId": "sd198_image_05699",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "237082266ec063aabc4109887d982225b6ab591b669b0681e65eaec62b5d4b11"
+    },
+    "sd198_pseudocase_05700": {
+      "caseId": "sd198_pseudocase_05700",
+      "imageId": "sd198_image_05700",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "4495ea71bdfada236dbf23f6415941da8f4fc180ebb2402b5906f59f1c3f727d"
+    },
+    "sd198_pseudocase_05701": {
+      "caseId": "sd198_pseudocase_05701",
+      "imageId": "sd198_image_05701",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "53c55a5ecf2b4a464510cafd8a6bfe98b825830a9ab689a7ea45fb4b5fe47d2e"
+    },
+    "sd198_pseudocase_05702": {
+      "caseId": "sd198_pseudocase_05702",
+      "imageId": "sd198_image_05702",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "880de754180b1161968705f94c56d92a20c55fef673f651ed0431741e8b314a2"
+    },
+    "sd198_pseudocase_05703": {
+      "caseId": "sd198_pseudocase_05703",
+      "imageId": "sd198_image_05703",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "5d7e281832abdc50ddde56d4dd541e34d291a1dc7ab069544fa7088e141b96bc"
+    },
+    "sd198_pseudocase_05704": {
+      "caseId": "sd198_pseudocase_05704",
+      "imageId": "sd198_image_05704",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "8bad1c9a150a8458f75594a4150e9fb070f84e2d6b21892d61ca983b7f902031"
+    },
+    "sd198_pseudocase_05705": {
+      "caseId": "sd198_pseudocase_05705",
+      "imageId": "sd198_image_05705",
+      "trueLabel": "Stasis Dermatitis",
+      "trueLabelIndex": 21,
+      "sha256": "c2202f4e21099476fd58af37e4697e8ef709827a747faf062aecd64bfd8016ab"
+    },
+    "sd198_pseudocase_06477": {
+      "caseId": "sd198_pseudocase_06477",
+      "imageId": "sd198_image_06477",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "25e407983f5b74332d22e444cca5f4cf9a379f329706b17c9d7e629d8347dab0"
+    },
+    "sd198_pseudocase_06478": {
+      "caseId": "sd198_pseudocase_06478",
+      "imageId": "sd198_image_06478",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "9363a948ee2dcec8d39ed77a478f1d7334c30ebbd159fbdd37c1e3849d19e3ea"
+    },
+    "sd198_pseudocase_06479": {
+      "caseId": "sd198_pseudocase_06479",
+      "imageId": "sd198_image_06479",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "a1c54565b8824290ad845e16f89a756519457248e3f89e2759d26b44f165f792"
+    },
+    "sd198_pseudocase_06480": {
+      "caseId": "sd198_pseudocase_06480",
+      "imageId": "sd198_image_06480",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "ae1088f4f07a531ecb176c6215a90ce8fd39e6987fc2438635cfc6f5bd7b0350"
+    },
+    "sd198_pseudocase_06481": {
+      "caseId": "sd198_pseudocase_06481",
+      "imageId": "sd198_image_06481",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "2edf8e92bfe3a2fae2e2404ca379125007915ac79d4e5b116b21d88621ab5bdb"
+    },
+    "sd198_pseudocase_06482": {
+      "caseId": "sd198_pseudocase_06482",
+      "imageId": "sd198_image_06482",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "c9a8522048f603371cad3ac2ec7dfce9657c9b2387d6b31ae3c590ebd731f106"
+    },
+    "sd198_pseudocase_06483": {
+      "caseId": "sd198_pseudocase_06483",
+      "imageId": "sd198_image_06483",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "210d600892e6c20c7cfb3fdb1561ea7808e8e9cabb3196fe3d5bffa16d797dba"
+    },
+    "sd198_pseudocase_06484": {
+      "caseId": "sd198_pseudocase_06484",
+      "imageId": "sd198_image_06484",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "726cabd842c1be6867c89ec45215269e5e81b8428d167d4788bc285d38edbed7"
+    },
+    "sd198_pseudocase_06485": {
+      "caseId": "sd198_pseudocase_06485",
+      "imageId": "sd198_image_06485",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "e03c0a646d9b5334d9187cbbbf15f443a9a143d67d85203f38b8963d31fec340"
+    },
+    "sd198_pseudocase_06486": {
+      "caseId": "sd198_pseudocase_06486",
+      "imageId": "sd198_image_06486",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "f4c1d7dec49ff639a34f4d4010f1ad41a126376317170324bb18758b3038b0ab"
+    },
+    "sd198_pseudocase_06487": {
+      "caseId": "sd198_pseudocase_06487",
+      "imageId": "sd198_image_06487",
+      "trueLabel": "Urticaria",
+      "trueLabelIndex": 3,
+      "sha256": "08d8ae2e4347da1250db247b35686f9db21969ed3c283025324a10c4deee08ea"
+    }
+  }
+}
