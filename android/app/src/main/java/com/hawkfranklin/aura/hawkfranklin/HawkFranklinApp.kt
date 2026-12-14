@@ -193,6 +193,7 @@ fun HawkFranklinApp() {
           auth?.signOut()
           activeStudySession = null
           pendingProject = null
+          metrics = HomeMetrics()
           syncMessage = null
           route = HawkRoute.LANDING
           scope.launch { drawerState.close() }
@@ -297,9 +298,11 @@ fun HawkFranklinApp() {
             onBack = { route = if (!isAuthenticated) HawkRoute.LANDING else HawkRoute.HOME },
             onLogout = {
               sandboxMode = false
+              repository.clearSandboxSession()
               auth?.signOut()
               activeStudySession = null
               pendingProject = null
+              metrics = HomeMetrics()
               syncMessage = null
               route = HawkRoute.LANDING
             },

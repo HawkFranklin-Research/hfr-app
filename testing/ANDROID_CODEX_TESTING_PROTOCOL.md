@@ -21,9 +21,9 @@ This protocol is designed for an autonomous QA agent (**GPT 6.1 Terra on Codex**
 - **Version:** `1.1.0` (`versionCode = 2`)
 - **Firebase Project:** `hfr-app-6c756` (Storage: `hfr-app-6c756.firebasestorage.app`)
 - **Debug APK Path:** `/home/prime/Documents/github/web-apps/HFR/hfr-app-andriod/android/app/build/outputs/apk/debug/app-debug.apk`
-  - SHA-256: `166ac07423d8b7b1f15be881fd2df5f67e890e298536a67ef73ca649779559b9`
+  - SHA-256: `95b5810c91ec7b4c16d071c81aea44bc75d1eb8a7746d2271209f0bf7a3cf092`
 - **Release AAB Path:** `/home/prime/Documents/github/web-apps/HFR/hfr-app-andriod/android/app/build/outputs/bundle/release/app-release.aab`
-  - SHA-256: `18035e7aacc9148bfec9b42c0352d0ae1e058f1db578e7e83caefd53fed8ee53`
+  - SHA-256: `08c96baaee11bcbffcb5ea039584c064e877783cb92e382c902ce817aa6ee2bc`
 - **Dedicated Play Reviewer Sandbox Credentials (Local-Only, Zero Production Writes):**
   - Email: `playreview@hawkfranklin.in`
   - Password: `HawkReview2026!`
