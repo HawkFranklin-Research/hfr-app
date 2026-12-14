@@ -39,3 +39,5 @@ tmp/mobile-shots/
 *.sln
 *.sw?
 testing/reports/**/*.png
+android/keystore/
+*.jks
