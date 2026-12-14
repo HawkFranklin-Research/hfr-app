@@ -33,8 +33,9 @@ class HawkFranklinRepository {
   private val responses by lazy { firestore.collection(HawkFranklinConfig.firestoreResponsesCollection) }
   private val revisions by lazy { firestore.collection(HawkFranklinConfig.firestoreResponseRevisionsCollection) }
 
-  // Local in-memory store used exclusively when signed in as Google Play reviewer sandbox.
-  private val sandboxResponses = mutableMapOf<String, MutableMap<String, StudyResponseRecord>>()
+  fun clearSandboxSession() {
+    sandboxResponses.clear()
+  }
 
   fun observeUserProfile(
     uid: String,
@@ -749,6 +750,9 @@ class HawkFranklinRepository {
   }
 
   companion object {
+    // Process-scoped in-memory store used exclusively when signed in as Google Play reviewer sandbox.
+    private val sandboxResponses = mutableMapOf<String, MutableMap<String, StudyResponseRecord>>()
+
     private val naturalCaseComparator = Comparator<StudyCase> { a, b ->
       val aNum = a.id.filter { it.isDigit() }.toLongOrNull()
       val bNum = b.id.filter { it.isDigit() }.toLongOrNull()

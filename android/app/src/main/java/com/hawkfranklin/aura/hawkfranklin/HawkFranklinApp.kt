@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.google.firebase.auth.FirebaseAuth
@@ -44,8 +45,8 @@ fun HawkFranklinApp() {
   val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
   val scope = rememberCoroutineScope()
 
-  var route by remember { mutableStateOf(HawkRoute.LANDING) }
-  var sandboxMode by remember { mutableStateOf(false) }
+  var route by rememberSaveable { mutableStateOf(HawkRoute.LANDING) }
+  var sandboxMode by rememberSaveable { mutableStateOf(false) }
   var firebaseUser by remember { mutableStateOf(auth?.currentUser) }
   var profile by remember { mutableStateOf<ClinicianProfile?>(null) }
   var metrics by remember { mutableStateOf(HomeMetrics()) }
@@ -188,6 +189,7 @@ fun HawkFranklinApp() {
         },
         onLogout = {
           sandboxMode = false
+          repository.clearSandboxSession()
           auth?.signOut()
           activeStudySession = null
           pendingProject = null
