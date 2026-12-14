@@ -1,0 +1,167 @@
+================================================================================
+HAWKFRANKLIN ANDROID APP — GOOGLE PLAY CONSOLE FILL SHEET (COPY-PASTE READY)
+================================================================================
+Generated: 2026-12-14
+Package Name: com.hawkfranklin.hawkfranklin
+Version Name: 1.1.0
+Version Code: 2
+Target SDK: 35 | Min SDK: 31
+
+IMPORTANT SIGNING CHECK BEFORE FINAL UPLOAD:
+- Current AAB in Downloads: /home/prime/Downloads/HawkFranklin-1.1.0-code2-release.aab
+- Current SHA-256: 08c96baaee11bcbffcb5ea039584c064e877783cb92e382c902ce817aa6ee2bc
+- Signing Status: UNSIGNED (android/keystore.properties is not yet configured on Linux).
+- Google Play Console requires a release-signed AAB enrolled in Play App Signing.
+  If Play Console rejects the unsigned AAB, generate/place your HawkFranklin upload
+  keystore + android/keystore.properties, run `./gradlew clean bundleRelease`,
+  and overwrite /home/prime/Downloads/HawkFranklin-1.1.0-code2-release.aab.
+
+--------------------------------------------------------------------------------
+1. APP DETAILS & STORE LISTING
+--------------------------------------------------------------------------------
+App Name (max 30 chars):
+HawkFranklin
+
+Default Language:
+English (United States) – en-US
+
+App or Game:
+App
+
+Free or Paid:
+Free
+
+Category:
+Medical  (Alternative if preferred: Business / Productivity)
+
+Short Description (max 80 chars):
+Clinical validation, structured case review, and internal research surveys.
+
+Full Description (max 4000 chars):
+HawkFranklin is an internal research and clinical evaluation workspace built by HawkFranklin Research for authorized employees, researchers, and verified clinicians.
+
+Key Capabilities:
+• Structured Clinical Case Evaluation: Review high-resolution clinical cases with pinch-to-zoom and pan support, searchable diagnostic probability scoring, and built-in validation rules.
+• Explicit Revision Tracking: Revisit previously submitted cases and record append-only revisions while preserving original submissions for research auditability.
+• Internal Q&A & Research Surveys: Complete structured multiple-choice, numeric, and free-text operational or research questionnaires.
+• Verified Access Control: Clinicians and authorized personnel sign in with Email/Password or Google Sign-In and submit credentials for administrator verification before live studies unlock.
+• Cross-Platform Sync: Seamlessly synced with the HawkFranklin Research web portal.
+
+Important Notice:
+HawkFranklin is strictly an internal research and evaluation tool. It is NOT a medical device and must not be used for live patient diagnosis, clinical decision-making, or treatment. Users must never enter patient names or direct patient identifiers into response fields.
+
+Developer Contact Details:
+- Email: contact@hawkfranklin.eu
+- Website: https://hawkfranklin.in
+- Support / Legal Contact: contact@hawkfranklin.eu
+
+--------------------------------------------------------------------------------
+2. LEGAL & POLICY URLS (LIVE ON HAWKFRANKLIN.IN VIA GITHUB PAGES)
+--------------------------------------------------------------------------------
+Privacy Policy URL:
+https://hawkfranklin.in/products/hfr-app-privacy.html
+
+Terms & Conditions URL:
+https://hawkfranklin.in/products/hfr-app-terms.html
+
+Account & Data Deletion URL (required for Data Safety):
+https://hawkfranklin.in/products/hfr-app-account-deletion.html
+
+--------------------------------------------------------------------------------
+3. APP ACCESS (REVIEWER LOGIN CREDENTIALS — ISOLATED SANDBOX MODE)
+--------------------------------------------------------------------------------
+Selection:
+All or some functionality in my app is restricted -> Add instructions
+
+Instruction Name:
+Google Play Reviewer Sandbox Account
+
+Username / Email:
+playreview@hawkfranklin.in
+
+Password:
+HawkReview2026!
+
+Reviewer Instructions (copy-paste into Play Console notes):
+Sign in with the reviewer sandbox credentials above (Email: playreview@hawkfranklin.in, Password: HawkReview2026!). This dedicated account runs in an isolated local Sandbox Review Mode with sample studies ("Derma AI (Sandbox)" and "Employee Health Q&A (Sandbox)") so reviewers can test login, study consent, zoomable case images, probability scoring (90%–105% validation), case revisions, and survey submission without accessing real internal research data.
+
+--------------------------------------------------------------------------------
+4. APP CONTENT DECLARATIONS
+--------------------------------------------------------------------------------
+Ads:
+No, my app does not contain ads.
+
+Advertising ID (AD_ID):
+No (com.google.android.gms.permission.AD_ID is explicitly removed in AndroidManifest.xml).
+
+Target Audience and Content:
+- Target age group: 18 and over (NOT designed for children).
+- Appeal to children: No.
+
+News App:
+No.
+
+COVID-19 Contact Tracing / Status App:
+No.
+
+Government App:
+No.
+
+Financial Features:
+My app doesn't provide any financial features.
+
+Health Apps Declaration:
+- Select: "Clinical decision support" -> NO; "Healthcare services and management" / "Medical reference and education" -> Only select "Health research" (or "My app does not have any health features" if only internal staff surveys; if asked about clinical validation studies, select "Health research / Clinical trials" and confirm it is NOT a medical device).
+- Note: Do NOT claim diagnostic or treatment functionality.
+
+--------------------------------------------------------------------------------
+5. DATA SAFETY FORM (EXACT ANSWERS)
+--------------------------------------------------------------------------------
+Does your app collect or share any of the required user data types?
+Yes (collects account, clinician verification profile, and research responses).
+
+Is all of the user data collected by your app encrypted in transit?
+Yes (TLS/HTTPS to Google Firebase).
+
+Do you provide a way for users to request that their data is deleted?
+Yes -> Account deletion URL: https://hawkfranklin.in/products/hfr-app-account-deletion.html
+
+Data Types Collected (Shared = No for all; Required for app functionality):
+1. Personal info:
+   - Name: Collected (App functionality, Account management)
+   - Email address: Collected (App functionality, Account management)
+   - Phone number: Collected (App functionality, Account management — clinician verification)
+   - User IDs: Collected (Firebase UID — App functionality, Account management)
+   - Other info: Collected (Age, professional qualification, institutional affiliation — clinician verification)
+2. Files and docs (or Photos and videos):
+   - Files and docs: Collected (User-uploaded clinician credential PDF/image for admin verification)
+3. App activity:
+   - Other user-generated content / In-app actions: Collected (Structured study evaluations, probability ratings, survey answers, revisions)
+
+Data Shared with Third Parties:
+No (Firebase acts strictly as a data processor/infrastructure provider; no data is sold or shared for advertising).
+
+--------------------------------------------------------------------------------
+6. RELEASE TRACK & RELEASE NOTES (CLOSED TESTING / INTERNAL TESTING)
+--------------------------------------------------------------------------------
+AAB File Path:
+/home/prime/Downloads/HawkFranklin-1.1.0-code2-release.aab
+
+Release Name:
+1.1.0 (2) - Closed Testing
+
+Release Notes (en-US):
+<en-US>
+• Aligned Android app with the latest HawkFranklin web research portal.
+• Added dynamic study loading, zoomable clinical image viewer, searchable probability scorer (90%–105% validation), and append-only revision tracking.
+• Added clinician credential verification workflow and isolated reviewer sandbox mode.
+• Optimized App Bundle with R8 shrinking, ABI/density/language splits, and automatic locale configuration.
+</en-US>
+
+--------------------------------------------------------------------------------
+7. STORE GRAPHICS CHECKLIST (IF NEW PLAY CONSOLE LISTING)
+--------------------------------------------------------------------------------
+- App Icon: 512 x 512 PNG (from hfr-app-andriod/Aura_logo.png or HawkFranklin logo)
+- Feature Graphic: 1024 x 500 PNG/JPG
+- Phone Screenshots: At least 2 screenshots (can use clean captures from testing/reports/2026-12-14/T1_home.png, T2_sandbox_home.png, T3_valid.png)
+================================================================================
