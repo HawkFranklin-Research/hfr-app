@@ -38,3 +38,4 @@ tmp/mobile-shots/
 *.njsproj
 *.sln
 *.sw?
+testing/reports/**/*.png
