@@ -56,6 +56,7 @@ import com.google.android.gms.common.api.ApiException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.hawkfranklin.aura.R
+import com.hawkfranklin.aura.hawkfranklin.HawkFranklinConfig
 
 private enum class AuthMode {
   SignIn,
@@ -64,12 +65,15 @@ private enum class AuthMode {
 }
 
 @Composable
-fun HawkAuthScreen(onBack: () -> Unit) {
+fun HawkAuthScreen(
+  onBack: () -> Unit,
+  onEnterSandbox: () -> Unit,
+) {
   val context = LocalContext.current
   val activity = context as? Activity
-  val auth = remember { FirebaseAuth.getInstance() }
+  val auth = remember { runCatching { FirebaseAuth.getInstance() }.getOrNull() }
   var mode by remember { mutableStateOf(AuthMode.SignIn) }
-  var email by remember { mutableStateOf(auth.currentUser?.email.orEmpty()) }
+  var email by remember { mutableStateOf(auth?.currentUser?.email.orEmpty()) }
   var password by remember { mutableStateOf("") }
   var status by remember { mutableStateOf<String?>(null) }
   var loading by remember { mutableStateOf(false) }
@@ -101,6 +105,12 @@ fun HawkAuthScreen(onBack: () -> Unit) {
         googleSignInClient?.signOut()
         return@rememberLauncherForActivityResult
       }
+      val firebaseAuth = auth
+      if (firebaseAuth == null) {
+        loading = false
+        status = "Firebase Auth is not initialized in this build."
+        return@rememberLauncherForActivityResult
+      }
       val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
       try {
         val account = task.getResult(ApiException::class.java)
@@ -110,7 +120,7 @@ fun HawkAuthScreen(onBack: () -> Unit) {
           status = "Google sign-in did not return an ID token."
           return@rememberLauncherForActivityResult
         }
-        auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null))
+        firebaseAuth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null))
           .addOnSuccessListener {
             loading = false
             status = "Google account connected."
@@ -158,7 +168,7 @@ fun HawkAuthScreen(onBack: () -> Unit) {
           style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
         )
         Text(
-          "Single clinician account flow with Firebase Auth and sync-ready project state.",
+          "Sign in with your clinician or internal employee account to access active studies.",
           style =
             MaterialTheme.typography.bodyMedium.copy(
               color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -227,13 +237,29 @@ fun HawkAuthScreen(onBack: () -> Unit) {
           AuthMode.SignIn ->
             Button(
               onClick = {
-                if (email.isBlank() || password.isBlank()) {
+                val trimmedEmail = email.trim()
+                if (trimmedEmail.isBlank() || password.isBlank()) {
                   status = "Enter both email and password to continue."
+                  return@Button
+                }
+                // Dedicated Google Play reviewer sandbox login (never touches production Firebase).
+                if (HawkFranklinConfig.isPlayReviewerEmail(trimmedEmail)) {
+                  if (password == HawkFranklinConfig.playReviewerPassword) {
+                    status = null
+                    onEnterSandbox()
+                  } else {
+                    status = "Invalid reviewer password."
+                  }
+                  return@Button
+                }
+                val firebaseAuth = auth
+                if (firebaseAuth == null) {
+                  status = "Firebase is not configured in this build yet."
                   return@Button
                 }
                 loading = true
                 status = null
-                auth.signInWithEmailAndPassword(email.trim(), password)
+                firebaseAuth.signInWithEmailAndPassword(trimmedEmail, password)
                   .addOnSuccessListener {
                     loading = false
                     status = "Signed in successfully."
@@ -254,16 +280,26 @@ fun HawkAuthScreen(onBack: () -> Unit) {
           AuthMode.Register ->
             Button(
               onClick = {
-                if (email.isBlank() || password.length < 6) {
+                val trimmedEmail = email.trim()
+                if (trimmedEmail.isBlank() || password.length < 6) {
                   status = "Registration requires an email and a password of at least 6 characters."
+                  return@Button
+                }
+                if (HawkFranklinConfig.isPlayReviewerEmail(trimmedEmail)) {
+                  status = "Use Sign in for the Play reviewer sandbox account."
+                  return@Button
+                }
+                val firebaseAuth = auth
+                if (firebaseAuth == null) {
+                  status = "Firebase is not configured in this build yet."
                   return@Button
                 }
                 loading = true
                 status = null
-                auth.createUserWithEmailAndPassword(email.trim(), password)
+                firebaseAuth.createUserWithEmailAndPassword(trimmedEmail, password)
                   .addOnSuccessListener {
                     loading = false
-                    status = "Account created. Complete onboarding next."
+                    status = "Account created. Complete clinician verification next."
                   }
                   .addOnFailureListener { error ->
                     loading = false
@@ -281,13 +317,19 @@ fun HawkAuthScreen(onBack: () -> Unit) {
           AuthMode.Reset ->
             Button(
               onClick = {
-                if (email.isBlank()) {
+                val trimmedEmail = email.trim()
+                if (trimmedEmail.isBlank()) {
                   status = "Enter the email address for the reset link."
+                  return@Button
+                }
+                val firebaseAuth = auth
+                if (firebaseAuth == null) {
+                  status = "Firebase is not configured in this build yet."
                   return@Button
                 }
                 loading = true
                 status = null
-                auth.sendPasswordResetEmail(email.trim())
+                firebaseAuth.sendPasswordResetEmail(trimmedEmail)
                   .addOnSuccessListener {
                     loading = false
                     status = "Password reset email sent."
@@ -309,7 +351,7 @@ fun HawkAuthScreen(onBack: () -> Unit) {
         Button(
           onClick = {
             if (googleSignInClient == null || activity == null) {
-              status = "Google sign-in is not ready until the Firebase client is fully configured."
+              status = "Google sign-in requires google-services.json with a Web OAuth client ID."
               return@Button
             }
             loading = true

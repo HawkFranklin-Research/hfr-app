@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
@@ -26,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.SyncProblem
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -42,22 +44,25 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.hawkfranklin.aura.R
 import com.hawkfranklin.aura.hawkfranklin.model.ClinicianProfile
 import com.hawkfranklin.aura.hawkfranklin.model.HomeMetrics
 import com.hawkfranklin.aura.hawkfranklin.model.ProjectTile
+import com.hawkfranklin.aura.hawkfranklin.model.VerificationStatus
 
 @Composable
 fun HawkHomeScreen(
   authenticated: Boolean,
+  sandboxMode: Boolean,
   profile: ClinicianProfile?,
   metrics: HomeMetrics,
   projects: List<ProjectTile>,
   projectsLoading: Boolean,
+  studyLoading: Boolean,
   syncMessage: String?,
   onProfileClick: () -> Unit,
+  onOpenVerification: () -> Unit,
   onProjectClick: (ProjectTile) -> Unit,
 ) {
   LazyVerticalGrid(
@@ -76,7 +81,7 @@ fun HawkHomeScreen(
     horizontalArrangement = Arrangement.spacedBy(14.dp),
     verticalArrangement = Arrangement.spacedBy(14.dp),
   ) {
-    item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(2) }) {
+    item(span = { GridItemSpan(2) }) {
       Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -85,6 +90,7 @@ fun HawkHomeScreen(
         Row(
           horizontalArrangement = Arrangement.spacedBy(14.dp),
           verticalAlignment = Alignment.CenterVertically,
+          modifier = Modifier.weight(1f),
         ) {
           Image(
             painter = painterResource(R.drawable.hawkfranklin_logo),
@@ -97,11 +103,12 @@ fun HawkHomeScreen(
               style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Black),
             )
             Text(
-              if (authenticated) {
-                profile?.let { "${it.displayName} • ${it.specialty.ifBlank { "Clinician" }}" }
-                  ?: "Signed in clinician workspace"
-              } else {
-                "Internal clinical data collection workspace"
+              when {
+                sandboxMode -> "Play Review Sandbox • Isolated local mode"
+                authenticated ->
+                  profile?.let { "${it.displayName} • ${it.qualification.ifBlank { "Clinician" }}" }
+                    ?: "Signed in • Complete verification"
+                else -> "Internal clinical research & survey portal"
               },
               style =
                 MaterialTheme.typography.bodyMedium.copy(
@@ -122,48 +129,99 @@ fun HawkHomeScreen(
       }
     }
 
-    item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(2) }) {
+    if (sandboxMode) {
+      item(span = { GridItemSpan(2) }) {
+        Card(
+          shape = RoundedCornerShape(22.dp),
+          colors = CardDefaults.cardColors(containerColor = Color(0xFFEFF8FF)),
+          border = BorderStroke(1.dp, Color(0xFFB2DDFF)),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Icon(Icons.Outlined.VerifiedUser, contentDescription = null, tint = Color(0xFF175CD3))
+            Text(
+              "Sandbox review mode is active. Sample studies run locally and do not touch production research records.",
+              style = MaterialTheme.typography.bodySmall.copy(color = Color(0xFF175CD3)),
+            )
+          }
+        }
+      }
+    } else if (authenticated && profile?.isApproved != true) {
+      val status = profile?.verificationStatus
+      item(span = { GridItemSpan(2) }) {
+        Card(
+          shape = RoundedCornerShape(24.dp),
+          colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFAEB)),
+          border = BorderStroke(1.dp, Color(0xFFFEDF89)),
+        ) {
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            Text(
+              when (status) {
+                VerificationStatus.Rejected -> "Clinician verification needs updates"
+                VerificationStatus.Pending -> "Clinician verification pending approval"
+                else -> "Complete clinician verification"
+              },
+              style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, color = Color(0xFFB54708)),
+            )
+            Text(
+              when (status) {
+                VerificationStatus.Rejected ->
+                  profile.rejectionReason?.takeIf { it.isNotBlank() }
+                    ?: "Update your details and resubmit your credential document to unlock live studies."
+                VerificationStatus.Pending ->
+                  "Your credentials have been submitted. An admin must approve your account before live studies unlock."
+                else ->
+                  "Upload your clinician or staff credential to unlock live dermatology and survey studies."
+              },
+              style = MaterialTheme.typography.bodySmall.copy(color = Color(0xFF9A3412)),
+            )
+            Button(onClick = onOpenVerification, modifier = Modifier.fillMaxWidth()) {
+              Text(if (status == VerificationStatus.Pending) "View verification status" else "Open verification form")
+            }
+          }
+        }
+      }
+    }
+
+    item(span = { GridItemSpan(2) }) {
       Card(
         shape = RoundedCornerShape(30.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.94f)),
       ) {
         Column(
           modifier = Modifier.fillMaxWidth().padding(22.dp),
-          verticalArrangement = Arrangement.spacedBy(12.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
           Text(
-            if (authenticated) "Ongoing projects" else "Clinical research feed",
+            if (authenticated) "Active studies" else "Clinical research feed",
             style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
           )
           Text(
-            "This internal app is built for structured case review, telemedicine workflow practice, and dataset-quality collection across changing research projects.",
+            "Structured dermatology evaluations, probability scoring, and internal employee surveys synced with the HawkFranklin web portal.",
             style =
               MaterialTheme.typography.bodyLarge.copy(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
               ),
           )
-          if (!authenticated) {
-            Text(
-              "Open a project tile to review the consent summary. If you are not signed in, the app will route you into authentication before the questionnaire starts.",
-              style =
-                MaterialTheme.typography.bodyMedium.copy(
-                  color = MaterialTheme.colorScheme.onSurfaceVariant
-                ),
-            )
-          }
         }
       }
     }
 
     item {
-      MetricCard(title = "Responses logged", value = metrics.completedResponses.toString())
+      MetricCard(title = "Cases submitted", value = metrics.completedCases.toString())
     }
     item {
-      MetricCard(title = "Consents recorded", value = metrics.activeConsents.toString())
+      MetricCard(title = "Revisions logged", value = metrics.totalRevisions.toString())
     }
 
     if (syncMessage != null) {
-      item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(2) }) {
+      item(span = { GridItemSpan(2) }) {
         Card(
           shape = RoundedCornerShape(24.dp),
           border = BorderStroke(1.dp, Color(0xFFFFD5C2)),
@@ -184,13 +242,26 @@ fun HawkHomeScreen(
       }
     }
 
-    if (projectsLoading) {
-      item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(2) }) {
+    if (projectsLoading || studyLoading) {
+      item(span = { GridItemSpan(2) }) {
         Box(
           modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
           contentAlignment = Alignment.Center,
         ) {
           CircularProgressIndicator()
+        }
+      }
+    } else if (projects.isEmpty()) {
+      item(span = { GridItemSpan(2) }) {
+        Card(
+          shape = RoundedCornerShape(24.dp),
+          colors = CardDefaults.cardColors(containerColor = Color.White),
+        ) {
+          Text(
+            "No active studies loaded yet. Sign in or check your Firebase connection.",
+            modifier = Modifier.fillMaxWidth().padding(20.dp),
+            style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+          )
         }
       }
     } else {
@@ -229,23 +300,23 @@ private fun ProjectTileCard(project: ProjectTile, onClick: () -> Unit) {
     modifier =
       Modifier
         .fillMaxWidth()
-        .aspectRatio(1f)
+        .aspectRatio(0.95f)
         .clickable(onClick = onClick),
     shape = RoundedCornerShape(28.dp),
     colors = CardDefaults.cardColors(containerColor = project.accentColor().copy(alpha = 0.14f)),
     border = BorderStroke(1.dp, project.accentColor().copy(alpha = 0.28f)),
   ) {
     Column(
-      modifier = Modifier.fillMaxSize().padding(18.dp),
+      modifier = Modifier.fillMaxSize().padding(16.dp),
       verticalArrangement = Arrangement.SpaceBetween,
     ) {
       Box(
         modifier =
           Modifier
-            .size(52.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(Color.White.copy(alpha = 0.82f)),
-            contentAlignment = Alignment.Center,
+            .size(48.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.White.copy(alpha = 0.86f)),
+        contentAlignment = Alignment.Center,
       ) {
         Icon(
           painter = painterResource(project.logoRes()),
@@ -253,18 +324,20 @@ private fun ProjectTileCard(project: ProjectTile, onClick: () -> Unit) {
           tint = project.accentColor(),
         )
       }
-      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
           project.name,
-          style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
+          style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black),
+          maxLines = 2,
         )
         Text(
           project.shortDescription,
-          style = MaterialTheme.typography.bodyMedium.copy(color = Color(0xFF344054)),
+          style = MaterialTheme.typography.bodySmall.copy(color = Color(0xFF344054)),
+          maxLines = 3,
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
-          "${project.questionCount} questions",
+          if (project.questionCount > 0) "${project.questionCount} cases" else "Open study",
           style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
         )
         Text(
@@ -289,7 +362,6 @@ private fun ProjectTile.logoRes(): Int {
 
 private fun ProjectTile.accentColor(): Color {
   return runCatching {
-      Color(android.graphics.Color.parseColor(accentHex))
-    }
-    .getOrElse { Color(0xFF2F6CE5) }
+    Color(android.graphics.Color.parseColor(accentHex))
+  }.getOrElse { Color(0xFFC9722B) }
 }

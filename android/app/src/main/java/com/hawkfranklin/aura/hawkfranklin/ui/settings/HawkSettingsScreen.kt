@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -31,6 +32,7 @@ import com.hawkfranklin.aura.hawkfranklin.model.ClinicianProfile
 @Composable
 fun HawkSettingsScreen(
   firebaseUser: FirebaseUser?,
+  sandboxMode: Boolean,
   profile: ClinicianProfile?,
   syncMessage: String?,
   onBack: () -> Unit,
@@ -56,10 +58,12 @@ fun HawkSettingsScreen(
       title = "Account",
       body =
         listOf(
-          "Email: ${firebaseUser?.email ?: "Guest"}",
+          "Mode: ${if (sandboxMode) "Play Review Sandbox (local)" else "Live Firebase"}",
+          "Email: ${profile?.email ?: firebaseUser?.email ?: "Guest"}",
           "Name: ${profile?.displayName ?: "Not completed"}",
-          "Institution: ${profile?.institution?.ifBlank { "Not set" } ?: "Not set"}",
-          "Specialty: ${profile?.specialty?.ifBlank { "Not set" } ?: "Not set"}",
+          "Qualification: ${profile?.qualification?.ifBlank { "Not set" } ?: "Not set"}",
+          "Affiliation: ${profile?.affiliation?.ifBlank { "Not set" } ?: "Not set"}",
+          "Verification: ${profile?.verificationStatus?.wireValue ?: "Unverified"}",
         ),
     )
 
@@ -68,22 +72,24 @@ fun HawkSettingsScreen(
       body =
         listOf(
           "Firebase project: ${HawkFranklinConfig.firebaseProjectId}",
+          "Storage bucket: ${HawkFranklinConfig.firebaseStorageBucket}",
           "Projects collection: ${HawkFranklinConfig.firestoreProjectsCollection}",
           "Responses collection: ${HawkFranklinConfig.firestoreResponsesCollection}",
-          "Backend base URL: ${HawkFranklinConfig.backendBaseUrl}",
+          "Revisions collection: ${HawkFranklinConfig.firestoreResponseRevisionsCollection}",
+          "Client version: ${HawkFranklinConfig.clientVersion}",
         ),
     )
 
     if (syncMessage != null) {
-      SettingsCard(title = "Latest sync status", body = listOf(syncMessage), accent = Color(0xFFB45309))
+      SettingsCard(title = "Latest status", body = listOf(syncMessage), accent = Color(0xFFB45309))
     }
 
-    if (firebaseUser != null) {
+    if (firebaseUser != null || sandboxMode) {
       Button(
         onClick = onLogout,
         modifier = Modifier.fillMaxWidth().height(56.dp),
       ) {
-        Text("Sign out")
+        Text(if (sandboxMode) "Exit sandbox" else "Sign out")
       }
     }
   }
@@ -92,7 +98,7 @@ fun HawkSettingsScreen(
 @Composable
 private fun SettingsCard(title: String, body: List<String>, accent: Color = Color.Unspecified) {
   Card(
-    shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+    shape = RoundedCornerShape(24.dp),
     colors = CardDefaults.cardColors(containerColor = Color.White),
   ) {
     Column(

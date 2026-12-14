@@ -19,7 +19,7 @@ import java.util.Properties
 
 plugins {
   alias(libs.plugins.android.application)
-  // Note: set apply to true to enable google-services (requires google-services.json).
+  // Applied automatically below whenever android/app/google-services.json is present.
   alias(libs.plugins.google.services) apply false
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.kotlin.compose)
@@ -47,16 +47,30 @@ android {
     applicationId = "com.hawkfranklin.hawkfranklin"
     minSdk = 31
     targetSdk = 35
-    versionCode = 1
-    versionName = "1.0.0"
+    versionCode = 2
+    versionName = "1.1.0"
 
-    // Needed for HuggingFace auth workflows.
-    // Use the scheme of the "Redirect URLs" in HuggingFace app.
-    manifestPlaceholders["appAuthRedirectScheme"] =
-        "REPLACE_WITH_YOUR_REDIRECT_SCHEME_IN_HUGGINGFACE_APP"
     manifestPlaceholders["applicationName"] = "com.hawkfranklin.aura.GalleryApplication"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+  }
+
+  androidResources {
+    // Automatically generates per-app localeConfig metadata for Android 13+ & Play Console.
+    generateLocaleConfig = true
+  }
+
+  bundle {
+    // Ensures Google Play generates optimized split APKs per language, screen density, and ABI.
+    language {
+      enableSplit = true
+    }
+    density {
+      enableSplit = true
+    }
+    abi {
+      enableSplit = true
+    }
   }
 
   if (hasReleaseSigning) {
@@ -72,8 +86,12 @@ android {
 
   buildTypes {
     release {
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      ndk {
+        debugSymbolLevel = "SYMBOL_TABLE"
+      }
       if (hasReleaseSigning) {
         signingConfig = signingConfigs.getByName("release")
       }
@@ -120,6 +138,8 @@ dependencies {
   implementation(libs.firebase.analytics)
   implementation(libs.firebase.auth)
   implementation(libs.firebase.firestore)
+  implementation(libs.firebase.storage)
+  implementation(libs.coil.compose)
   implementation(libs.play.services.auth)
   testImplementation(libs.junit)
   androidTestImplementation(libs.androidx.junit)

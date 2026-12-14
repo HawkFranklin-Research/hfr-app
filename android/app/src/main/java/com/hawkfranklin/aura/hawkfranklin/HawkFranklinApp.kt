@@ -18,6 +18,7 @@ import com.hawkfranklin.aura.hawkfranklin.data.HawkFranklinRepository
 import com.hawkfranklin.aura.hawkfranklin.model.ClinicianProfile
 import com.hawkfranklin.aura.hawkfranklin.model.HomeMetrics
 import com.hawkfranklin.aura.hawkfranklin.model.ProjectTile
+import com.hawkfranklin.aura.hawkfranklin.model.StudySessionData
 import com.hawkfranklin.aura.hawkfranklin.ui.auth.HawkAuthScreen
 import com.hawkfranklin.aura.hawkfranklin.ui.home.HawkDrawerContent
 import com.hawkfranklin.aura.hawkfranklin.ui.home.HawkHomeScreen
@@ -39,51 +40,76 @@ private enum class HawkRoute {
 @Composable
 fun HawkFranklinApp() {
   val repository = remember { HawkFranklinRepository() }
-  val seededProjects = remember(repository) { repository.defaultProjects() }
-  val auth = remember { FirebaseAuth.getInstance() }
+  val auth = remember { runCatching { FirebaseAuth.getInstance() }.getOrNull() }
   val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
   val scope = rememberCoroutineScope()
 
   var route by remember { mutableStateOf(HawkRoute.LANDING) }
-  var firebaseUser by remember { mutableStateOf(auth.currentUser) }
+  var sandboxMode by remember { mutableStateOf(false) }
+  var firebaseUser by remember { mutableStateOf(auth?.currentUser) }
   var profile by remember { mutableStateOf<ClinicianProfile?>(null) }
   var metrics by remember { mutableStateOf(HomeMetrics()) }
-  var projects by remember { mutableStateOf(seededProjects) }
-  var projectsLoading by remember { mutableStateOf(false) }
-  var selectedProject by remember { mutableStateOf<ProjectTile?>(null) }
+  var projects by remember { mutableStateOf<List<ProjectTile>>(emptyList()) }
+  var projectsLoading by remember { mutableStateOf(true) }
+  var studyLoading by remember { mutableStateOf(false) }
+  var submitting by remember { mutableStateOf(false) }
+  var activeStudySession by remember { mutableStateOf<StudySessionData?>(null) }
   var pendingProject by remember { mutableStateOf<ProjectTile?>(null) }
   var consentProject by remember { mutableStateOf<ProjectTile?>(null) }
   var syncMessage by remember { mutableStateOf<String?>(null) }
-  var profileReadyKey by remember { mutableStateOf<String?>(null) }
 
-  fun openQuestionnaire(project: ProjectTile) {
-    val activeUser = firebaseUser
+  val isAuthenticated = sandboxMode || firebaseUser != null
+  val activeUid = if (sandboxMode) "play-review-sandbox" else firebaseUser?.uid
+
+  fun launchStudy(project: ProjectTile) {
+    val uid = activeUid
     val activeProfile = profile
-    if (activeUser == null) {
+    if (!isAuthenticated || uid == null) {
       pendingProject = project
       route = HawkRoute.AUTH
       return
     }
-    if (activeProfile == null || !activeProfile.onboardingComplete) {
+    if (!sandboxMode && (activeProfile == null || !activeProfile.isApproved)) {
       pendingProject = project
+      syncMessage =
+        if (activeProfile?.hasApplicationSubmitted == true) {
+          "Your clinician verification is pending admin approval before live studies unlock."
+        } else {
+          "Complete clinician verification before entering live studies."
+        }
       route = HawkRoute.ONBOARDING
       return
     }
-    repository.recordConsent(activeUser.uid, project) { warning ->
-      syncMessage = warning
-      selectedProject = project
-      route = HawkRoute.QUESTIONNAIRE
-    }
+
+    studyLoading = true
+    syncMessage = null
+    repository.loadStudySession(
+      uid = uid,
+      project = project,
+      sandboxMode = sandboxMode,
+      onSuccess = { session ->
+        studyLoading = false
+        activeStudySession = session
+        route = HawkRoute.QUESTIONNAIRE
+      },
+      onFailure = { err ->
+        studyLoading = false
+        syncMessage = err
+      },
+    )
   }
 
-  LaunchedEffect(Unit) {
-    repository.loadProjects {
-      projects = it
+  LaunchedEffect(sandboxMode) {
+    projectsLoading = true
+    repository.loadProjects(sandboxMode = sandboxMode) { loaded, warning ->
+      projects = loaded
       projectsLoading = false
+      if (warning != null) syncMessage = warning
     }
   }
 
   DisposableEffect(auth) {
+    if (auth == null) return@DisposableEffect onDispose {}
     val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
       firebaseUser = firebaseAuth.currentUser
     }
@@ -91,36 +117,52 @@ fun HawkFranklinApp() {
     onDispose { auth.removeAuthStateListener(listener) }
   }
 
-  LaunchedEffect(firebaseUser?.uid) {
+  // Real-time Firestore listener on users/{uid}, matching React Web App.jsx
+  DisposableEffect(firebaseUser?.uid, sandboxMode) {
+    if (sandboxMode) {
+      profile = repository.createSandboxProfile()
+      repository.loadMetrics("play-review-sandbox", sandboxMode = true) { metrics = it }
+      if (route == HawkRoute.AUTH || route == HawkRoute.LANDING) {
+        route = HawkRoute.HOME
+      }
+      return@DisposableEffect onDispose {}
+    }
+
     val activeUser = firebaseUser
     if (activeUser == null) {
       profile = null
       metrics = HomeMetrics()
-      profileReadyKey = null
       if (route != HawkRoute.AUTH) {
         route = HawkRoute.LANDING
       }
-      return@LaunchedEffect
+      return@DisposableEffect onDispose {}
     }
 
-    repository.ensureUserShell(activeUser) { loadedProfile ->
-      profile = loadedProfile
-      profileReadyKey = "${loadedProfile.uid}:${loadedProfile.onboardingComplete}"
-      repository.loadMetrics(activeUser.uid) { loadedMetrics -> metrics = loadedMetrics }
-      route =
-        if (loadedProfile.onboardingComplete) {
-          if (route == HawkRoute.SETTINGS) HawkRoute.SETTINGS else HawkRoute.HOME
-        } else {
-          HawkRoute.ONBOARDING
+    repository.loadMetrics(activeUser.uid, sandboxMode = false) { metrics = it }
+    val registration =
+      repository.observeUserProfile(
+        uid = activeUser.uid,
+        fallbackEmail = activeUser.email.orEmpty(),
+        fallbackName = activeUser.displayName.orEmpty(),
+      ) { loadedProfile ->
+        profile = loadedProfile
+        if (route == HawkRoute.AUTH || route == HawkRoute.LANDING) {
+          route =
+            if (loadedProfile?.isApproved == true) {
+              HawkRoute.HOME
+            } else {
+              HawkRoute.ONBOARDING
+            }
         }
-    }
+      }
+    onDispose { registration.remove() }
   }
 
-  LaunchedEffect(profileReadyKey, pendingProject?.id) {
-    if (profile?.onboardingComplete == true && pendingProject != null) {
+  LaunchedEffect(profile?.isApproved, sandboxMode, pendingProject?.id) {
+    if ((sandboxMode || profile?.isApproved == true) && pendingProject != null && route != HawkRoute.QUESTIONNAIRE) {
       val project = pendingProject ?: return@LaunchedEffect
       pendingProject = null
-      openQuestionnaire(project)
+      launchStudy(project)
     }
   }
 
@@ -130,6 +172,7 @@ fun HawkFranklinApp() {
     drawerContent = {
       HawkDrawerContent(
         firebaseUser = firebaseUser,
+        sandboxMode = sandboxMode,
         profile = profile,
         onLogin = {
           route = HawkRoute.AUTH
@@ -144,9 +187,11 @@ fun HawkFranklinApp() {
           scope.launch { drawerState.close() }
         },
         onLogout = {
-          auth.signOut()
-          selectedProject = null
+          sandboxMode = false
+          auth?.signOut()
+          activeStudySession = null
           pendingProject = null
+          syncMessage = null
           route = HawkRoute.LANDING
           scope.launch { drawerState.close() }
         },
@@ -157,7 +202,12 @@ fun HawkFranklinApp() {
       when (route) {
         HawkRoute.AUTH ->
           HawkAuthScreen(
-            onBack = { route = if (firebaseUser == null) HawkRoute.LANDING else HawkRoute.HOME }
+            onBack = { route = if (!isAuthenticated) HawkRoute.LANDING else HawkRoute.HOME },
+            onEnterSandbox = {
+              sandboxMode = true
+              syncMessage = null
+              route = HawkRoute.HOME
+            },
           )
 
         HawkRoute.ONBOARDING -> {
@@ -166,23 +216,24 @@ fun HawkFranklinApp() {
             HawkOnboardingScreen(
               firebaseUser = activeUser,
               existingProfile = profile,
-              onBack = { route = if (firebaseUser == null) HawkRoute.LANDING else HawkRoute.HOME },
-              onSave = { displayName, institution, specialty ->
-                repository.saveProfile(
-                  ClinicianProfile(
-                    uid = activeUser.uid,
-                    displayName = displayName,
-                    email = activeUser.email.orEmpty(),
-                    institution = institution,
-                    specialty = specialty,
-                    onboardingComplete = true,
-                  ),
-                  onSuccess = { saved ->
-                    profile = saved
-                    profileReadyKey = "${saved.uid}:${saved.onboardingComplete}:${pendingProject?.id ?: "none"}"
-                    route = HawkRoute.HOME
+              submitting = submitting,
+              statusMessage = syncMessage,
+              onBack = { route = if (!isAuthenticated) HawkRoute.LANDING else HawkRoute.HOME },
+              onSubmitApplication = { draft ->
+                submitting = true
+                syncMessage = null
+                repository.submitClinicianApplication(
+                  firebaseUser = activeUser,
+                  existingProfile = profile,
+                  draft = draft,
+                  onSuccess = { msg ->
+                    submitting = false
+                    syncMessage = msg
                   },
-                  onFailure = { error -> syncMessage = error },
+                  onFailure = { err ->
+                    submitting = false
+                    syncMessage = err
+                  },
                 )
               },
             )
@@ -190,28 +241,43 @@ fun HawkFranklinApp() {
         }
 
         HawkRoute.QUESTIONNAIRE -> {
-          val project = selectedProject
-          val activeUser = firebaseUser
+          val session = activeStudySession
+          val uid = activeUid
           val activeProfile = profile
-          if (project != null && activeUser != null && activeProfile != null) {
+          if (session != null && uid != null && activeProfile != null) {
             HawkQuestionnaireScreen(
-              project = project,
-              questions = repository.questionnaireFor(project.id),
+              session = session,
+              sandboxMode = sandboxMode,
+              submitting = submitting,
               syncMessage = syncMessage,
-              onBack = { route = HawkRoute.HOME },
-              onSubmit = { answers ->
-                repository.submitQuestionnaire(
-                  uid = activeUser.uid,
+              onBack = {
+                activeStudySession = null
+                repository.loadMetrics(uid, sandboxMode = sandboxMode) { metrics = it }
+                route = HawkRoute.HOME
+              },
+              onSaveCaseResponse = { studyCase, caseIndex, answer, previous, onSaved ->
+                submitting = true
+                syncMessage = null
+                repository.saveStudyResponse(
+                  uid = uid,
                   profile = activeProfile,
-                  project = project,
-                  answers = answers,
-                ) { warning ->
-                  syncMessage =
-                    warning ?: "Questionnaire submitted for ${project.name}."
-                  repository.loadMetrics(activeUser.uid) { loadedMetrics -> metrics = loadedMetrics }
-                  selectedProject = null
-                  route = HawkRoute.HOME
-                }
+                  projectId = session.project.id,
+                  studyCase = studyCase,
+                  caseIndex = caseIndex,
+                  caseTotal = session.cases.size,
+                  answer = answer,
+                  previous = previous,
+                  sandboxMode = sandboxMode,
+                  onSuccess = { saved, revised ->
+                    submitting = false
+                    onSaved(saved, revised)
+                    repository.loadMetrics(uid, sandboxMode = sandboxMode) { metrics = it }
+                  },
+                  onFailure = { err ->
+                    submitting = false
+                    syncMessage = err
+                  },
+                )
               },
             )
           }
@@ -220,11 +286,16 @@ fun HawkFranklinApp() {
         HawkRoute.SETTINGS ->
           HawkSettingsScreen(
             firebaseUser = firebaseUser,
+            sandboxMode = sandboxMode,
             profile = profile,
             syncMessage = syncMessage,
-            onBack = { route = if (firebaseUser == null) HawkRoute.LANDING else HawkRoute.HOME },
+            onBack = { route = if (!isAuthenticated) HawkRoute.LANDING else HawkRoute.HOME },
             onLogout = {
-              auth.signOut()
+              sandboxMode = false
+              auth?.signOut()
+              activeStudySession = null
+              pendingProject = null
+              syncMessage = null
               route = HawkRoute.LANDING
             },
           )
@@ -232,13 +303,16 @@ fun HawkFranklinApp() {
         HawkRoute.LANDING,
         HawkRoute.HOME ->
           HawkHomeScreen(
-            authenticated = firebaseUser != null,
+            authenticated = isAuthenticated,
+            sandboxMode = sandboxMode,
             profile = profile,
             metrics = metrics,
             projects = projects,
             projectsLoading = projectsLoading,
+            studyLoading = studyLoading,
             syncMessage = syncMessage,
             onProfileClick = { scope.launch { drawerState.open() } },
+            onOpenVerification = { route = HawkRoute.ONBOARDING },
             onProjectClick = { consentProject = it },
           )
       }
@@ -249,7 +323,7 @@ fun HawkFranklinApp() {
           onDismiss = { consentProject = null },
           onAgree = {
             consentProject = null
-            openQuestionnaire(project)
+            launchStudy(project)
           },
         )
       }

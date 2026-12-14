@@ -32,16 +32,19 @@ import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseUser
 import com.hawkfranklin.aura.R
 import com.hawkfranklin.aura.hawkfranklin.model.ClinicianProfile
+import com.hawkfranklin.aura.hawkfranklin.model.VerificationStatus
 
 @Composable
 fun HawkDrawerContent(
   firebaseUser: FirebaseUser?,
+  sandboxMode: Boolean,
   profile: ClinicianProfile?,
   onLogin: () -> Unit,
   onSettings: () -> Unit,
   onCompleteProfile: () -> Unit,
   onLogout: () -> Unit,
 ) {
+  val signedIn = firebaseUser != null || sandboxMode
   ModalDrawerSheet {
     Column(
       modifier = Modifier.fillMaxWidth().padding(20.dp),
@@ -59,7 +62,7 @@ fun HawkDrawerContent(
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
           )
           Text(
-            "Clinician workspace drawer",
+            if (sandboxMode) "Sandbox review mode" else "Clinician workspace drawer",
             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
           )
         }
@@ -81,28 +84,49 @@ fun HawkDrawerContent(
             )
             Column {
               Text(
-                profile?.displayName?.ifBlank { firebaseUser?.displayName ?: "Research user" }
+                profile?.displayName
+                  ?: firebaseUser?.displayName?.ifBlank { "Research user" }
                   ?: "Guest user",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
               )
               Text(
-                profile?.email ?: "Sign in to sync profile, consent, and responses",
+                profile?.email ?: firebaseUser?.email ?: "Sign in to sync profile and evaluations",
                 style =
                   MaterialTheme.typography.bodySmall.copy(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                   ),
               )
+              if (signedIn) {
+                val badge =
+                  when {
+                    sandboxMode -> "Sandbox Approved"
+                    profile?.isApproved == true -> "Verified Clinician"
+                    profile?.verificationStatus == VerificationStatus.Rejected -> "Application Rejected"
+                    profile?.verificationStatus == VerificationStatus.Pending -> "Pending Approval"
+                    else -> "Verification Required"
+                  }
+                Text(
+                  badge,
+                  style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, color = Color(0xFFB54708)),
+                )
+              }
             }
           }
-          if (firebaseUser != null && profile?.onboardingComplete != true) {
+          if (firebaseUser != null && !sandboxMode && profile?.isApproved != true) {
             Button(onClick = onCompleteProfile, modifier = Modifier.fillMaxWidth()) {
-              Text("Complete clinician profile")
+              Text(
+                if (profile?.verificationStatus == VerificationStatus.Pending) {
+                  "Verification status"
+                } else {
+                  "Complete clinician verification"
+                }
+              )
             }
           }
         }
       }
 
-      if (firebaseUser == null) {
+      if (!signedIn) {
         DrawerActionRow(
           icon = Icons.Outlined.Login,
           label = "Login",
@@ -118,11 +142,11 @@ fun HawkDrawerContent(
         onClick = onSettings,
       )
 
-      if (firebaseUser != null) {
+      if (signedIn) {
         DrawerActionRow(
           icon = Icons.Outlined.Logout,
-          label = "Sign out",
-          description = "Return to guest mode and clear the live session.",
+          label = if (sandboxMode) "Exit sandbox" else "Sign out",
+          description = "Return to guest mode and clear the active session.",
           onClick = onLogout,
         )
       }
