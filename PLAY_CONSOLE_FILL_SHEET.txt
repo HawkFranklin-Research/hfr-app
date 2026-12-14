@@ -159,9 +159,17 @@ Release Notes (en-US):
 </en-US>
 
 --------------------------------------------------------------------------------
-7. STORE GRAPHICS CHECKLIST (IF NEW PLAY CONSOLE LISTING)
+7. STORE GRAPHICS READY IN DOWNLOADS (/home/prime/Downloads/HawkFranklin-PlayStore-Assets/)
 --------------------------------------------------------------------------------
-- App Icon: 512 x 512 PNG (from hfr-app-andriod/Aura_logo.png or HawkFranklin logo)
-- Feature Graphic: 1024 x 500 PNG/JPG
-- Phone Screenshots: At least 2 screenshots (can use clean captures from testing/reports/2026-12-14/T1_home.png, T2_sandbox_home.png, T3_valid.png)
+- App Icon (512 x 512 PNG):
+  /home/prime/Downloads/HawkFranklin-PlayStore-Assets/app-icon-512x512.png
+- Feature Graphic (1024 x 500 PNG):
+  /home/prime/Downloads/HawkFranklin-PlayStore-Assets/feature-graphic-1024x500.png
+- Phone Screenshots (1080 x 2400 PNG, upload 01 through 04):
+  /home/prime/Downloads/HawkFranklin-PlayStore-Assets/phone-screenshots/01-home-feed.png
+  /home/prime/Downloads/HawkFranklin-PlayStore-Assets/phone-screenshots/02-active-studies.png
+  /home/prime/Downloads/HawkFranklin-PlayStore-Assets/phone-screenshots/03-clinical-probability-scorer.png
+  /home/prime/Downloads/HawkFranklin-PlayStore-Assets/phone-screenshots/04-revision-tracking.png
+- Optional Landscape / Tablet Screenshot (2400 x 1080 PNG):
+  /home/prime/Downloads/HawkFranklin-PlayStore-Assets/phone-screenshots/05-landscape-view.png
 ================================================================================
