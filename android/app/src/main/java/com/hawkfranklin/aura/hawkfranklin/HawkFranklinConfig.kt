@@ -8,7 +8,7 @@ object HawkFranklinConfig {
   const val firestoreProjectsCollection = "projects"
   const val firestoreResponsesCollection = "responses"
   const val firestoreResponseRevisionsCollection = "responseRevisions"
-  const val clientVersion = "android-app-1.1.1"
+  const val clientVersion = "android-app-1.1.2"
 
   const val minStudyProbabilityTotal = 90
   const val maxStudyProbabilityTotal = 105

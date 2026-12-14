@@ -41,14 +41,14 @@ val hasReleaseSigning =
 
 android {
   namespace = "com.hawkfranklin.aura"
-  compileSdk = 35
+  compileSdk = 36
 
   defaultConfig {
     applicationId = "com.hawkfranklin.hawkfranklin"
     minSdk = 31
-    targetSdk = 35
-    versionCode = 3
-    versionName = "1.1.1"
+    targetSdk = 36
+    versionCode = 4
+    versionName = "1.1.2"
 
     manifestPlaceholders["applicationName"] = "com.hawkfranklin.aura.GalleryApplication"
 
