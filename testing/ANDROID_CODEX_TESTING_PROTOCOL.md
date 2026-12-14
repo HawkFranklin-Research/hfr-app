@@ -7,7 +7,7 @@ This protocol is designed for an autonomous QA agent (**GPT 6.1 Terra on Codex**
 ## 1. Mandatory Execution Rules (Read First)
 
 1. **Do NOT stop to report after each test.** Execute the entire runnable test suite from start to finish and produce **one single consolidated report at the end**.
-2. **Never stop on a failure.** If any test fails or is blocked, capture the exact error/screenshot/logcat snippet, mark it `FAIL` or `BLOCKED`, and **immediately continue to the next test**.
+2. **Never stop on a failure — AND always take a screenshot when something fails.** If any test fails, behaves unexpectedly, or is blocked on a visible screen, **immediately capture and save a screenshot** (`T<n>_fail_<short_slug>.png`) into the evidence folder (using `mobile_save_screenshot` or `$ADB -s "$SERIAL" exec-out screencap -p > <path>.png`), log the exact error/evidence path, and **immediately continue to the next test**. This makes visual diagnosis fast and unambiguous.
 3. **Do NOT edit or fix any code.** You are strictly a QA tester. Do not modify Kotlin/Gradle/Manifest/Firebase/Web files, do not deploy rules, and do not commit code changes.
 4. **Preserve device networking & VPN.** Keep the phone's VPN (ProtonVPN) **ON** throughout. Never toggle Wi-Fi, Airplane Mode, SIM, roaming, or cellular settings via ADB.
 5. **Sanitize all outputs.** Never echo passwords, Firebase API keys, OAuth tokens, or wireless ADB pairing codes in shell command history, workspace notes, or the final report.
@@ -21,9 +21,9 @@ This protocol is designed for an autonomous QA agent (**GPT 6.1 Terra on Codex**
 - **Version:** `1.1.0` (`versionCode = 2`)
 - **Firebase Project:** `hfr-app-6c756` (Storage: `hfr-app-6c756.firebasestorage.app`)
 - **Debug APK Path:** `/home/prime/Documents/github/web-apps/HFR/hfr-app-andriod/android/app/build/outputs/apk/debug/app-debug.apk`
-  - SHA-256: `3a59ef4a9b7a171071764e15e8ba91cef0bd77e4b4dab986d004792735df548e`
+  - SHA-256: `8bb9e16cff6e129b4c5d88a95123b914bacf92f228d47e324ad51735a0286643`
 - **Release AAB Path:** `/home/prime/Documents/github/web-apps/HFR/hfr-app-andriod/android/app/build/outputs/bundle/release/app-release.aab`
-  - SHA-256: `8e53f52fcabecea25f20458bf94dc13de7ee8da0705cfd8bab78264c36fea399`
+  - SHA-256: `ab52346602ffc3d342dea7f8365a896bc1494b0d7e5406b5e4a216a10d17bc28`
 - **Dedicated Play Reviewer Sandbox Credentials (Local-Only, Zero Production Writes):**
   - Email: `playreview@hawkfranklin.in`
   - Password: `HawkReview2026!`
@@ -36,6 +36,21 @@ This protocol is designed for an autonomous QA agent (**GPT 6.1 Terra on Codex**
 ## 3. Wireless ADB & Mobile MCP Connection Instructions
 
 > **Crucial VPN / `10.2.0.2` Gotcha:** Because the Pixel 7 runs ProtonVPN, Android's Wireless Debugging screen may display `10.2.0.2:<PORT>`. **`10.2.0.2` is unreachable from this workstation.** Always use the phone's real Wi-Fi LAN IP (`192.168.29.xxx`, typically `192.168.29.232`) combined with the active 5-digit Wireless Debugging port. ProtonVPN must have **Settings → Allow LAN connections = ON**.
+
+### Direct Pixel 7 Connection Tip (Fast Path)
+If your environment's `PATH` picks up `/usr/bin/adb` instead of `/home/prime/.local/bin/adb`, device discovery can fail. **Always invoke `/home/prime/.local/bin/adb` explicitly.**
+
+Observed online Pixel 7 transports on this workstation:
+- **ADB (`adb devices -l`):**
+  - mDNS serial: `adb-2C161FDH200GHC-u2Aup9._adb-tls-connect._tcp` (`product:panther`, `model:Pixel_7`)
+  - Direct LAN serial: `192.168.29.232:<CURRENT_PORT>` (e.g. `192.168.29.232:42149` — port changes if Wireless Debugging is toggled)
+- **mDNS (`adb mdns services`):** `adb-2C161FDH200GHC-u2Aup9 _adb-tls-connect._tcp 192.168.29.232:<PORT>`
+- **Mobile MCP (`mobile_list_available_devices`):**
+  - ID: `adb-2C161FDH200GHC-u2Aup9._adb-tls-connect._tcp` (or `192.168.29.232:<PORT>` if direct-connected)
+  - Name: `Vatsal Pixel 7`, Android 17, State: `online`
+- **Important stability tips:**
+  - If the mDNS serial shows `device` but shell calls stall, run `/home/prime/.local/bin/adb connect 192.168.29.232:<PORT>` and use the direct `192.168.29.232:<PORT>` serial consistently for both ADB and Mobile MCP.
+  - Never run concurrent `uiautomator` / Mobile MCP hierarchy calls at the same time (causes `UiAutomationService already registered!`). Wait for each call to finish before issuing the next.
 
 ### Step A — Discover & Connect via ADB
 Use the official platform-tools binary at `/home/prime/.local/bin/adb` (or `adb` if on `PATH`):
@@ -88,12 +103,13 @@ $ADB -s "$SERIAL" shell monkey -p com.hawkfranklin.hawkfranklin -c android.inten
   5. Tap `Agree and continue` → verify it routes directly to the **Login to HawkFranklin** screen.
 - **Expected:** No crash; live projects from `hfr-app-6c756` render on Home; consent dialog displays; unauthenticated user is routed to Auth.
 
-### T2 — Play Reviewer Sandbox Login (Isolated Local Mode)
+### T2 — Play Reviewer Sandbox Login (Isolated Local Mode + Regression Check)
 - **Steps:**
-  1. On the Login screen (`Sign in` tab), enter `playreview@hawkfranklin.in` and `HawkReview2026!`.
+  1. Coming directly from T1 (after tapping a live study like `SD-198` as guest and agreeing to consent → Login screen), enter `playreview@hawkfranklin.in` and `HawkReview2026!`.
   2. Tap `Sign in`.
 - **Expected:**
   - Signs in immediately without hitting production Firebase.
+  - **Regression check:** Lands cleanly on **Sandbox Home** (must **NOT** auto-open sandbox cases under the live `SD-198` study title). If it does, take a screenshot immediately (`T2_fail_live_title_leak.png`) and mark `FAIL`.
   - Home header shows `Play Review Sandbox • Isolated local mode`.
   - Blue sandbox info banner is visible.
   - Exactly 2 sandbox study tiles appear: **Derma AI (Sandbox)** and **Employee Health Q&A (Sandbox)**.

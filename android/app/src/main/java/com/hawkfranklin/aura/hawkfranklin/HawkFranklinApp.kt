@@ -204,6 +204,9 @@ fun HawkFranklinApp() {
           HawkAuthScreen(
             onBack = { route = if (!isAuthenticated) HawkRoute.LANDING else HawkRoute.HOME },
             onEnterSandbox = {
+              // Discard any live project selected while logged out so Sandbox always opens cleanly on Sandbox Home.
+              pendingProject = null
+              activeStudySession = null
               sandboxMode = true
               syncMessage = null
               route = HawkRoute.HOME

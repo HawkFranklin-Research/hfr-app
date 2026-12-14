@@ -310,9 +310,11 @@ class HawkFranklinRepository {
     onFailure: (String) -> Unit,
   ) {
     if (sandboxMode) {
-      val cases = orderCasesForUser(sandboxCasesFor(project.id), uid, project.id)
-      val existing = sandboxResponses[project.id]?.toMap().orEmpty()
-      onSuccess(StudySessionData(project = project, cases = cases, responsesByQuestionId = existing))
+      val sandboxList = sandboxProjects()
+      val resolvedProject = sandboxList.firstOrNull { it.id == project.id } ?: sandboxList.first()
+      val cases = orderCasesForUser(sandboxCasesFor(resolvedProject.id), uid, resolvedProject.id)
+      val existing = sandboxResponses[resolvedProject.id]?.toMap().orEmpty()
+      onSuccess(StudySessionData(project = resolvedProject, cases = cases, responsesByQuestionId = existing))
       return
     }
 
